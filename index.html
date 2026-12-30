@@ -1,0 +1,2725 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ادارہ علوم اسلامی — شیخوپورہ | نظامِ حفظ القرآن</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ادارہ علوم" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --background: #f4f7f6;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --border: #d8e2df;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1413;
+        --card: #12201e;
+        --foreground: #f1f5f4;
+        --muted-foreground: #9cb3ae;
+        --border: #243b37;
+        --primary: #14b8a6;
+        --primary-foreground: #042f2e;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 0; background: var(--background); color: var(--foreground); -webkit-font-smoothing: antialiased; font-size: 14px; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    table { border-spacing: 0; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .shrink-0 { flex-shrink: 0; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-x-4 { column-gap: 1rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .p-0 { padding: 0; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .w-4 { width: 1rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-11 { width: 2.75rem; }
+    .w-12 { width: 3rem; }
+    .w-44 { width: 11rem; }
+    .w-48 { width: 12rem; }
+    .w-full { width: 100%; }
+    .h-4 { height: 1rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-11 { height: 2.75rem; }
+    .h-24 { height: 6rem; }
+    .min-h-full { min-height: 100vh; }
+    .max-w-7xl { max-width: 80rem; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[680px\] { min-width: 680px; }
+    .min-w-\[700px\] { min-width: 700px; }
+    .min-w-\[760px\] { min-width: 760px; }
+    .min-w-\[900px\] { min-width: 900px; }
+    .border { border-width: 1px; border-style: solid; border-color: var(--border); }
+    .border-b { border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--border); }
+    .border-t { border-top-width: 1px; border-top-style: solid; border-top-color: var(--border); }
+    .border-transparent { border-color: transparent; }
+    .border-collapse { border-collapse: collapse; }
+    .last\:border-b-0:last-child { border-bottom-width: 0; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-t-xl { border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem; }
+    .rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .leading-none { line-height: 1; }
+    .leading-snug { line-height: 1.4; }
+    .leading-normal { line-height: 1.5; }
+    .leading-relaxed { line-height: 1.75; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--error\)\] { background-color: var(--error); }
+    .bg-\[var\(--foreground\)\] { background-color: var(--foreground); }
+    .text-\[var\(--background\)\] { color: var(--background); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .text-white { color: #ffffff; }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-85 { opacity: 0.85; }
+    .opacity-90 { opacity: 0.9; }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .group:hover .group-hover\:opacity-100 { opacity: 1; }
+    .cursor-pointer { cursor: pointer; }
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(0,0,0,0.18); }
+    .shadow-xl { box-shadow: 0 20px 35px -8px rgba(0,0,0,0.28); }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .right-0 { right: 0; }
+    .bottom-4 { bottom: 1rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-50 { z-index: 50; }
+    .z-\[60\] { z-index: 60; }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.2s ease; }
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:items-end { align-items: flex-end; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      .sm\:col-span-1 { grid-column: span 1 / span 1; }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .sm\:w-12 { width: 3rem; }
+      .sm\:h-12 { height: 3rem; }
+      .sm\:w-16 { width: 4rem; }
+      .sm\:w-52 { width: 13rem; }
+      .sm\:max-w-2xl { max-width: 42rem; }
+      .sm\:rounded-2xl { border-radius: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-xl { font-size: 1.25rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
+
+  <style>
+    html, body {
+      font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Noto Naskh Arabic", "Alvi Nastaleeq", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    .num {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+    input[type="number"], input[type="tel"], input[type="date"], input[type="month"] {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .tab-btn {
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .soft-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+    }
+    .subtle-bg {
+      background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+    }
+    .tint-primary {
+      background-color: color-mix(in srgb, var(--primary) 12%, transparent);
+      color: var(--primary);
+    }
+    .tint-success {
+      background-color: color-mix(in srgb, var(--success) 13%, transparent);
+      color: var(--success);
+    }
+    .tint-warning {
+      background-color: color-mix(in srgb, var(--warning) 15%, transparent);
+      color: var(--warning);
+    }
+    .tint-error {
+      background-color: color-mix(in srgb, var(--error) 13%, transparent);
+      color: var(--error);
+    }
+    .border-primary-soft {
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .border-error-soft {
+      border-color: color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .border-success-soft {
+      border-color: color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .border-warning-soft {
+      border-color: color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .print-only { display: block !important; }
+      .soft-card { border: 1px solid #cbd5e1 !important; background: #fff !important; }
+      .print-sheet {
+        position: static !important;
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #printContainer {
+        display: block !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 16px !important;
+      }
+      #appRoot {
+        display: none !important;
+      }
+    }
+    #printContainer {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="printContainer" dir="rtl"></div>
+
+  <div id="appRoot" class="min-h-full w-full max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-4">
+    <!-- Top Header -->
+    <header class="soft-card rounded-2xl p-3.5 sm:p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl tint-success border border-success-soft flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 6s3-2 10-2 10 2 10 2v13s-3-1.5-10-1.5S2 19 2 19V6z"/>
+            <path d="M12 4v13.5"/>
+            <path d="M6 9.5h2.5"/>
+            <path d="M15.5 9.5H18"/>
+            <path d="M6 12.5h2.5"/>
+            <path d="M15.5 12.5H18"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="headerTitle" class="text-lg sm:text-xl font-bold leading-snug text-[var(--foreground)] truncate">
+            ادارہ علوم اسلامی، شیخوپورہ
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-normal">
+            نظامِ حفظ القرآن — روزانہ سبق، سبقی، منزل، حاضری، فیس اور امتحانات کا مکمل ریکارڈ
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <div id="todayBadge" class="text-xs px-3 py-1.5 rounded-xl subtle-bg border border-[var(--border)] flex items-center gap-2"></div>
+        <button id="pwaInstallBtn" type="button" onclick="installPWA()" class="hidden text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl tint-success border border-success-soft cursor-pointer hover:opacity-90">
+          📲 ایپ انسٹال کریں
+        </button>
+        <button type="button" onclick="openDailyQuickAdd()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer transition">
+          + روزانہ رپورٹ
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="no-print flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 whitespace-nowrap" aria-label="مین مینو">
+      <button type="button" data-tab="dashboard" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0">ڈیش بورڈ</button>
+      <button type="button" data-tab="daily" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0">روزانہ رپورٹ</button>
+      <button type="button" data-tab="alerts" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0 flex items-center gap-1.5">
+        اطلاعاتِ والدین
+        <span id="alertCountBadge" class="hidden num text-xs px-1.5 py-0.5 rounded-full bg-[var(--error)] text-white leading-none">0</span>
+      </button>
+      <button type="button" data-tab="register" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0">ماہانہ رجسٹر</button>
+      <button type="button" data-tab="students" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0">طلبہ کا ریکارڈ</button>
+      <button type="button" data-tab="fees" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0">فیس کا ریکارڈ</button>
+      <button type="button" data-tab="exams" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0">امتحانات</button>
+      <button type="button" data-tab="settings" class="tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer shrink-0">بیک اپ و ترتیبات</button>
+    </nav>
+
+    <!-- Main Dynamic View -->
+    <main id="mainContent" class="animate-in space-y-4 min-w-0"></main>
+
+    <!-- Footer Note -->
+    <footer class="no-print text-center text-xs text-[var(--muted-foreground)] py-2 border-t border-[var(--border)]">
+      ادارہ علوم اسلامی، شیخوپورہ — ڈیٹا آپ کے اسی آلے (براؤزر) میں محفوظ رہتا ہے؛ باقاعدگی سے بیک اپ ڈاؤنلوڈ رکھیں۔
+    </footer>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div id="modalOverlay" class="no-print hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" style="background-color: rgba(0,0,0,0.48);" onclick="handleOverlayClick(event)">
+    <div id="modalCard" class="soft-card w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl" role="dialog" aria-modal="true">
+      <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--border)]">
+        <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-[var(--foreground)]"></h2>
+        <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-lg subtle-bg border border-[var(--border)] text-[var(--foreground)] hover:opacity-80 cursor-pointer flex items-center justify-center text-sm" aria-label="بند کریں">✕</button>
+      </div>
+      <div id="modalBody" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="no-print hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs sm:text-sm font-medium shadow-lg"></div>
+
+  <!-- Datalists for quick autocomplete -->
+  <datalist id="samiList"></datalist>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'idara_uloom_islami_sheikhupura_v1';
+      const LEGACY_STORAGE_KEY = 'ishara_uloom_islami_sheikhupura_v1';
+
+      const URDU_DAYS = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+      const URDU_MONTHS = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+
+      const EXAM_TYPES = {
+        quarterly: { id: 'quarterly', label: 'سہ ماہی امتحان', short: 'سہ ماہی' },
+        halfyearly: { id: 'halfyearly', label: 'ششماہی امتحان', short: 'ششماہی' },
+        annual: { id: 'annual', label: 'سالانہ امتحان', short: 'سالانہ' }
+      };
+
+      const GRADE_OPTIONS = ['ممتاز', 'اچھا', 'مناسب', 'محنت کی ضرورت'];
+
+      function getTodayStr() {
+        const d = new Date();
+        return toDateStr(d);
+      }
+
+      function toDateStr(d) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getMonthStr(dateStr) {
+        return (dateStr || getTodayStr()).slice(0, 7);
+      }
+
+      function parseLocalDate(dateStr) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function isSunday(dateStr) {
+        if (!dateStr) return false;
+        return parseLocalDate(dateStr).getDay() === 0;
+      }
+
+      function formatUrduDate(dateStr) {
+        if (!dateStr) return '';
+        const d = parseLocalDate(dateStr);
+        return `${URDU_DAYS[d.getDay()]}، ${d.getDate()} ${URDU_MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+      }
+
+      function formatUrduMonth(monthStr) {
+        if (!monthStr) return '';
+        const [y, m] = monthStr.split('-').map(Number);
+        return `${URDU_MONTHS[m - 1]} ${y}`;
+      }
+
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizePKPhone(phone) {
+        let digits = String(phone || '').replace(/[^\d]/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('0092')) digits = digits.slice(2);
+        else if (digits.startsWith('03') && digits.length === 11) digits = '92' + digits.slice(1);
+        else if (digits.startsWith('3') && digits.length === 10) digits = '92' + digits;
+        return digits;
+      }
+
+      function formatPKR(amount) {
+        const n = Number(amount || 0);
+        return `روپے ${n.toLocaleString('en-PK')}`;
+      }
+
+      function getExamGrade(pct) {
+        if (pct >= 80) return { label: 'ممتاز', cls: 'tint-success border-success-soft' };
+        if (pct >= 70) return { label: 'جید جداً', cls: 'tint-success border-success-soft' };
+        if (pct >= 60) return { label: 'جید', cls: 'tint-primary border-primary-soft' };
+        if (pct >= 40) return { label: 'مقبول', cls: 'tint-warning border-warning-soft' };
+        return { label: 'ناکام', cls: 'tint-error border-error-soft' };
+      }
+
+      function createSeedData() {
+        const today = getTodayStr();
+        const todayDate = parseLocalDate(today);
+        const curMonth = getMonthStr(today);
+        const curYear = String(todayDate.getFullYear());
+
+        const students = [
+          {
+            id: 'stu_1',
+            rollNo: '101',
+            name: 'محمد احمد',
+            fatherName: 'محمد اسلم',
+            phone: '03000000001',
+            teacher: 'قاری عبد الرحمٰن',
+            currentPara: 12,
+            monthlyFee: 1500,
+            admissionDate: `${curYear}-01-10`,
+            active: true
+          },
+          {
+            id: 'stu_2',
+            rollNo: '102',
+            name: 'عبداللہ طارق',
+            fatherName: 'طارق محمود',
+            phone: '03000000002',
+            teacher: 'قاری عبد الرحمٰن',
+            currentPara: 8,
+            monthlyFee: 1500,
+            admissionDate: `${curYear}-02-05`,
+            active: true
+          },
+          {
+            id: 'stu_3',
+            rollNo: '103',
+            name: 'حافظ بلال حسن',
+            fatherName: 'محمد حسن',
+            phone: '03000000003',
+            teacher: 'قاری محمد یوسف',
+            currentPara: 22,
+            monthlyFee: 2000,
+            admissionDate: `${Number(curYear) - 1}-09-12`,
+            active: true
+          },
+          {
+            id: 'stu_4',
+            rollNo: '104',
+            name: 'عمر فاروق',
+            fatherName: 'محمد رفیق',
+            phone: '03000000004',
+            teacher: 'قاری محمد یوسف',
+            currentPara: 5,
+            monthlyFee: 1500,
+            admissionDate: `${curYear}-04-01`,
+            active: true
+          },
+          {
+            id: 'stu_5',
+            rollNo: '105',
+            name: 'انس رضوان',
+            fatherName: 'رضوان علی',
+            phone: '03000000005',
+            teacher: 'قاری عبد الرحمٰن',
+            currentPara: 16,
+            monthlyFee: 0,
+            admissionDate: `${curYear}-01-20`,
+            active: true
+          },
+          {
+            id: 'stu_6',
+            rollNo: '106',
+            name: 'ذیشان اکرم',
+            fatherName: 'محمد اکرم',
+            phone: '03000000006',
+            teacher: 'قاری محمد یوسف',
+            currentPara: 19,
+            monthlyFee: 1500,
+            admissionDate: `${Number(curYear) - 1}-11-03`,
+            active: true
+          }
+        ];
+
+        const dailyReports = {};
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date(todayDate);
+          d.setDate(d.getDate() - offset);
+          const ds = toDateStr(d);
+          if (isSunday(ds)) continue; // Sundays are automatically holiday
+          dailyReports[ds] = {};
+          students.forEach((st, idx) => {
+            if (offset === 0 && idx === 3) {
+              dailyReports[ds][st.id] = {
+                status: 'absent',
+                sabaqPara: st.currentPara,
+                sabaqLines: 0,
+                sabaqSurah: '',
+                sabqiPara: Math.max(1, st.currentPara - 1),
+                sabqiSami: '',
+                sabqiMistakes: 0,
+                sabqiAtkein: 0,
+                manzilParas: 0,
+                manzilRange: '',
+                manzilSami: '',
+                manzilMistakes: 0,
+                manzilAtkein: 0,
+                quality: 'مناسب',
+                notes: 'بغیر اطلاع غیر حاضر',
+                notified: false,
+                notifiedAt: ''
+              };
+            } else if (offset === 1 && idx === 5) {
+              dailyReports[ds][st.id] = {
+                status: 'leave',
+                sabaqPara: st.currentPara,
+                sabaqLines: 0,
+                sabaqSurah: '',
+                sabqiPara: Math.max(1, st.currentPara - 1),
+                sabqiSami: '',
+                sabqiMistakes: 0,
+                sabqiAtkein: 0,
+                manzilParas: 0,
+                manzilRange: '',
+                manzilSami: '',
+                manzilMistakes: 0,
+                manzilAtkein: 0,
+                quality: 'مناسب',
+                notes: 'بیماری کی درخواست موصول ہوئی',
+                notified: true,
+                notifiedAt: ds
+              };
+            } else {
+              dailyReports[ds][st.id] = {
+                status: 'present',
+                sabaqPara: st.currentPara,
+                sabaqLines: 10 + ((idx + offset) % 7),
+                sabaqSurah: '',
+                sabqiPara: Math.max(1, st.currentPara - 1),
+                sabqiSami: idx % 2 === 0 ? 'قاری عبد الرحمٰن' : 'قاری محمد یوسف',
+                sabqiMistakes: (idx + offset) % 3,
+                sabqiAtkein: (idx * 2 + offset) % 4,
+                manzilParas: idx === 2 ? 3 : (idx % 2 === 0 ? 2 : 1),
+                manzilRange: idx === 2 ? '1 تا 3' : `${Math.max(1, (idx + offset) % st.currentPara)} تا ${Math.max(1, ((idx + offset) % st.currentPara) + 1)}`,
+                manzilSami: idx % 2 === 0 ? 'حافظ سفیان' : 'قاری عبد الرحمٰن',
+                manzilMistakes: (idx + offset + 1) % 3,
+                manzilAtkein: (idx + offset) % 3,
+                quality: (idx + offset) % 3 === 0 ? 'ممتاز' : 'اچھا',
+                notes: '',
+                notified: false,
+                notifiedAt: ''
+              };
+            }
+          });
+        }
+
+        const fees = {
+          [curMonth]: {
+            stu_1: { amountDue: 1500, amountPaid: 1500, status: 'paid', paidDate: `${curMonth}-05`, receiptNo: `${curMonth.replace('-', '')}-101`, note: 'نقد وصول' },
+            stu_2: { amountDue: 1500, amountPaid: 1000, status: 'partial', paidDate: `${curMonth}-08`, receiptNo: `${curMonth.replace('-', '')}-102`, note: '500 روپے باقی' },
+            stu_3: { amountDue: 2000, amountPaid: 2000, status: 'paid', paidDate: `${curMonth}-03`, receiptNo: `${curMonth.replace('-', '')}-103`, note: 'نقد وصول' },
+            stu_4: { amountDue: 1500, amountPaid: 0, status: 'unpaid', paidDate: '', receiptNo: '', note: '' },
+            stu_5: { amountDue: 0, amountPaid: 0, status: 'exempt', paidDate: '', receiptNo: '', note: 'معاف (یتیم/مستحق)' },
+            stu_6: { amountDue: 1500, amountPaid: 0, status: 'unpaid', paidDate: '', receiptNo: '', note: '' }
+          }
+        };
+
+        const exams = {
+          [curYear]: {
+            quarterly: {
+              stu_1: { parasTested: '1 تا 10', sabaqMarks: 26, manzilMarks: 44, tajweedMarks: 16, totalMarks: 100, obtainedMarks: 86, examiner: 'قاری عبد الرحمٰن', date: `${curYear}-03-28`, remarks: 'بہترین کارکردگی' },
+              stu_2: { parasTested: '1 تا 6', sabaqMarks: 22, manzilMarks: 38, tajweedMarks: 14, totalMarks: 100, obtainedMarks: 74, examiner: 'قاری محمد یوسف', date: `${curYear}-03-28`, remarks: 'اچھا ہے، مزید محنت' },
+              stu_3: { parasTested: '1 تا 18', sabaqMarks: 28, manzilMarks: 46, tajweedMarks: 18, totalMarks: 100, obtainedMarks: 92, examiner: 'مفتی محمد طاہر', date: `${curYear}-03-28`, remarks: 'ممتاز' },
+              stu_4: { parasTested: '1 تا 3', sabaqMarks: 20, manzilMarks: 32, tajweedMarks: 13, totalMarks: 100, obtainedMarks: 65, examiner: 'قاری محمد یوسف', date: `${curYear}-03-28`, remarks: 'تجوید پر توجہ' },
+              stu_5: { parasTested: '1 تا 13', sabaqMarks: 25, manzilMarks: 41, tajweedMarks: 15, totalMarks: 100, obtainedMarks: 81, examiner: 'قاری عبد الرحمٰن', date: `${curYear}-03-28`, remarks: 'ماشاءاللہ بہت اچھا' },
+              stu_6: { parasTested: '1 تا 15', sabaqMarks: 23, manzilMarks: 39, tajweedMarks: 14, totalMarks: 100, obtainedMarks: 76, examiner: 'قاری محمد یوسف', date: `${curYear}-03-28`, remarks: 'منزل مضبوط کریں' }
+            },
+            halfyearly: {
+              stu_1: { parasTested: '1 تا 11', sabaqMarks: 27, manzilMarks: 45, tajweedMarks: 17, totalMarks: 100, obtainedMarks: 89, examiner: 'مفتی محمد طاہر', date: `${curYear}-06-29`, remarks: 'نمایاں ترقی' },
+              stu_2: { parasTested: '1 تا 7', sabaqMarks: 24, manzilMarks: 40, tajweedMarks: 15, totalMarks: 100, obtainedMarks: 79, examiner: 'قاری عبد الرحمٰن', date: `${curYear}-06-29`, remarks: 'بہتر ہوا ہے' },
+              stu_3: { parasTested: '1 تا 20', sabaqMarks: 28, manzilMarks: 47, tajweedMarks: 19, totalMarks: 100, obtainedMarks: 94, examiner: 'مفتی محمد طاہر', date: `${curYear}-06-29`, remarks: 'ممتاز پوزیشن' },
+              stu_4: { parasTested: '1 تا 4', sabaqMarks: 21, manzilMarks: 35, tajweedMarks: 14, totalMarks: 100, obtainedMarks: 70, examiner: 'قاری محمد یوسف', date: `${curYear}-06-29`, remarks: 'بہتر محنت' },
+              stu_5: { parasTested: '1 تا 15', sabaqMarks: 26, manzilMarks: 43, tajweedMarks: 16, totalMarks: 100, obtainedMarks: 85, examiner: 'قاری عبد الرحمٰن', date: `${curYear}-06-29`, remarks: 'شاندار' },
+              stu_6: { parasTested: '1 تا 17', sabaqMarks: 25, manzilMarks: 41, tajweedMarks: 15, totalMarks: 100, obtainedMarks: 81, examiner: 'قاری محمد یوسف', date: `${curYear}-06-29`, remarks: 'ماشاءاللہ اچھی منزل' }
+            },
+            annual: {
+              stu_1: { parasTested: '1 تا 12', sabaqMarks: 28, manzilMarks: 46, tajweedMarks: 17, totalMarks: 100, obtainedMarks: 91, examiner: 'مفتی محمد طاہر', date: `${curYear}-12-15`, remarks: 'ممتاز' },
+              stu_2: { parasTested: '1 تا 8', sabaqMarks: 25, manzilMarks: 42, tajweedMarks: 15, totalMarks: 100, obtainedMarks: 82, examiner: 'قاری عبد الرحمٰن', date: `${curYear}-12-15`, remarks: 'اچھا نتیجہ' },
+              stu_3: { parasTested: '1 تا 22', sabaqMarks: 29, manzilMarks: 48, tajweedMarks: 19, totalMarks: 100, obtainedMarks: 96, examiner: 'مفتی محمد طاہر', date: `${curYear}-12-15`, remarks: 'اول پوزیشن' }
+            }
+          }
+        };
+
+        return {
+          settings: {
+            madrasaName: 'ادارہ علوم اسلامی',
+            city: 'شیخوپورہ',
+            phone: '0300-0000000',
+            principal: 'قاری / مفتی صاحب',
+            autoSundayHoliday: true,
+            absentMessageTemplate: 'السلام علیکم و رحمۃ اللہ و برکاتہ!\nمحترم والد صاحب ({father})،\n{madrasa}، {city} سے باادب اطلاع دی جاتی ہے کہ آپ کا بیٹا {student} (رول نمبر: {roll}) مورخہ {date} کو مدرسہ سے غیر حاضر ہے۔\nبراہ کرم خیر خیریت کی اطلاع فرمائیں۔\nجزاک اللہ خیراً۔'
+          },
+          students,
+          dailyReports,
+          fees,
+          exams,
+          sampleDataNoticeDismissed: false
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.students) && parsed.settings) {
+              if (parsed.settings.madrasaName === 'مدرسہ اشارہ علوم اسلامی' || parsed.settings.madrasaName === 'اشارہ علوم اسلامی') {
+                parsed.settings.madrasaName = 'ادارہ علوم اسلامی';
+              }
+              if (typeof parsed.settings.absentMessageTemplate === 'string') {
+                parsed.settings.absentMessageTemplate = parsed.settings.absentMessageTemplate.replace(/مدرسہ \{madrasa\}/g, '{madrasa}');
+              }
+              return parsed;
+            }
+          }
+        } catch (e) {
+          // Storage unavailable, use memory
+        }
+        return createSeedData();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota errors in sandboxed iframes
+        }
+        refreshSamiDatalist();
+      }
+
+      let state = loadState();
+      let ui = {
+        tab: 'dashboard',
+        dailyDate: getTodayStr(),
+        alertDate: getTodayStr(),
+        registerMonth: getMonthStr(getTodayStr()),
+        feeMonth: getMonthStr(getTodayStr()),
+        feeFilter: 'all',
+        examYear: String(new Date().getFullYear()),
+        examType: 'quarterly',
+        studentSearch: '',
+        dailySearch: ''
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById('toastBox');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function getAllSamiNames() {
+        const set = new Set(['قاری عبد الرحمٰن', 'قاری محمد یوسف', 'حافظ سفیان']);
+        state.students.forEach(s => { if (s.teacher) set.add(s.teacher); });
+        Object.values(state.dailyReports || {}).forEach(dayMap => {
+          Object.values(dayMap || {}).forEach(r => {
+            if (r.sabqiSami) set.add(r.sabqiSami);
+            if (r.manzilSami) set.add(r.manzilSami);
+          });
+        });
+        return Array.from(set);
+      }
+
+      function refreshSamiDatalist() {
+        const dl = document.getElementById('samiList');
+        if (!dl) return;
+        dl.innerHTML = getAllSamiNames().map(n => `<option value="${escapeHtml(n)}"></option>`).join('');
+      }
+
+      function getEffectiveRecord(dateStr, studentId) {
+        if (state.settings.autoSundayHoliday && isSunday(dateStr)) {
+          return {
+            status: 'sunday',
+            sabaqPara: 0, sabaqLines: 0, sabaqSurah: '',
+            sabqiPara: 0, sabqiSami: '', sabqiMistakes: 0, sabqiAtkein: 0,
+            manzilParas: 0, manzilRange: '', manzilSami: '', manzilMistakes: 0, manzilAtkein: 0,
+            quality: '', notes: 'اتوار — خودکار ہفتہ وار چھٹی', notified: false, notifiedAt: ''
+          };
+        }
+        return state.dailyReports?.[dateStr]?.[studentId] || null;
+      }
+
+      function getAbsentRecords(dateStr) {
+        if (state.settings.autoSundayHoliday && isSunday(dateStr)) return [];
+        const list = [];
+        state.students.forEach(s => {
+          const rec = getEffectiveRecord(dateStr, s.id);
+          if (rec && rec.status === 'absent') {
+            list.push({ student: s, rec });
+          }
+        });
+        return list;
+      }
+
+      function buildAbsentMessage(student, dateStr) {
+        const tpl = state.settings.absentMessageTemplate ||
+          'السلام علیکم! محترم والد صاحب ({father})، {madrasa}، {city} سے اطلاع دی جاتی ہے کہ آپ کا بیٹا {student} مورخہ {date} کو غیر حاضر ہے۔ براہ کرم اطلاع دیں۔';
+        return tpl
+          .replace(/\{madrasa\}/g, state.settings.madrasaName || 'ادارہ علوم اسلامی')
+          .replace(/\{city\}/g, state.settings.city || 'شیخوپورہ')
+          .replace(/\{student\}/g, student.name)
+          .replace(/\{father\}/g, student.fatherName)
+          .replace(/\{roll\}/g, student.rollNo || '-')
+          .replace(/\{date\}/g, formatUrduDate(dateStr));
+      }
+
+      function getFeeEntry(monthStr, student) {
+        const existing = state.fees?.[monthStr]?.[student.id];
+        if (existing) return existing;
+        const due = Number(student.monthlyFee || 0);
+        return {
+          amountDue: due,
+          amountPaid: 0,
+          status: due === 0 ? 'exempt' : 'unpaid',
+          paidDate: '',
+          receiptNo: '',
+          note: due === 0 ? 'فیس معاف' : ''
+        };
+      }
+
+      function getStatusBadge(status) {
+        if (status === 'present') return '<span class="text-xs px-2 py-0.5 rounded-lg tint-success border border-success-soft font-medium">حاضر</span>';
+        if (status === 'absent') return '<span class="text-xs px-2 py-0.5 rounded-lg tint-error border border-error-soft font-medium">غیر حاضر</span>';
+        if (status === 'leave') return '<span class="text-xs px-2 py-0.5 rounded-lg tint-warning border border-warning-soft font-medium">رخصت</span>';
+        if (status === 'sunday') return '<span class="text-xs px-2 py-0.5 rounded-lg tint-primary border border-primary-soft font-medium">اتوار چھٹی</span>';
+        return '<span class="text-xs px-2 py-0.5 rounded-lg subtle-bg border border-[var(--border)] text-[var(--muted-foreground)]">درج نہیں</span>';
+      }
+
+      function getFeeStatusBadge(status) {
+        if (status === 'paid') return '<span class="text-xs px-2 py-0.5 rounded-lg tint-success border border-success-soft font-medium">ادا شدہ</span>';
+        if (status === 'partial') return '<span class="text-xs px-2 py-0.5 rounded-lg tint-warning border border-warning-soft font-medium">جزوی ادا</span>';
+        if (status === 'exempt') return '<span class="text-xs px-2 py-0.5 rounded-lg tint-primary border border-primary-soft font-medium">معاف</span>';
+        return '<span class="text-xs px-2 py-0.5 rounded-lg tint-error border border-error-soft font-medium">باقی</span>';
+      }
+
+      function updateHeader() {
+        document.getElementById('headerTitle').textContent = `${state.settings.madrasaName}، ${state.settings.city}`;
+        const today = getTodayStr();
+        const badge = document.getElementById('todayBadge');
+        if (state.settings.autoSundayHoliday && isSunday(today)) {
+          badge.className = 'text-xs px-3 py-1.5 rounded-xl tint-primary border border-primary-soft font-semibold flex items-center gap-1.5';
+          badge.innerHTML = `<span>${escapeHtml(formatUrduDate(today))}</span> • <span>ہفتہ وار چھٹی (اتوار)</span>`;
+        } else {
+          badge.className = 'text-xs px-3 py-1.5 rounded-xl subtle-bg border border-[var(--border)] text-[var(--foreground)] flex items-center gap-1.5';
+          badge.innerHTML = escapeHtml(formatUrduDate(today));
+        }
+
+        const pendingAbsents = getAbsentRecords(today).filter(x => !x.rec.notified).length;
+        const alertBadge = document.getElementById('alertCountBadge');
+        if (pendingAbsents > 0) {
+          alertBadge.textContent = String(pendingAbsents);
+          alertBadge.classList.remove('hidden');
+        } else {
+          alertBadge.classList.add('hidden');
+        }
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === ui.tab;
+          if (active) {
+            btn.className = 'tab-btn text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] border border-transparent cursor-pointer shrink-0 flex items-center gap-1.5';
+          } else {
+            btn.className = 'tab-btn text-xs sm:text-sm px-3.5 py-2 rounded-xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:opacity-85 cursor-pointer shrink-0 flex items-center gap-1.5';
+          }
+        });
+      }
+
+      function render() {
+        updateHeader();
+        const main = document.getElementById('mainContent');
+        switch (ui.tab) {
+          case 'dashboard': main.innerHTML = renderDashboard(); break;
+          case 'daily': main.innerHTML = renderDaily(); break;
+          case 'alerts': main.innerHTML = renderAlerts(); break;
+          case 'register': main.innerHTML = renderRegister(); break;
+          case 'students': main.innerHTML = renderStudents(); break;
+          case 'fees': main.innerHTML = renderFees(); break;
+          case 'exams': main.innerHTML = renderExams(); break;
+          case 'settings': main.innerHTML = renderSettings(); break;
+          default: main.innerHTML = renderDashboard();
+        }
+      }
+
+      /* ================= DASHBOARD ================= */
+      function renderDashboard() {
+        const today = getTodayStr();
+        const sunday = state.settings.autoSundayHoliday && isSunday(today);
+        const totalStudents = state.students.length;
+        let present = 0, absent = 0, leave = 0, totalLines = 0, totalManzil = 0;
+
+        if (!sunday) {
+          state.students.forEach(s => {
+            const r = getEffectiveRecord(today, s.id);
+            if (!r) return;
+            if (r.status === 'present') {
+              present++;
+              totalLines += Number(r.sabaqLines || 0);
+              totalManzil += Number(r.manzilParas || 0);
+            } else if (r.status === 'absent') {
+              absent++;
+            } else if (r.status === 'leave') {
+              leave++;
+            }
+          });
+        }
+
+        const curMonth = getMonthStr(today);
+        let feeDue = 0, feePaid = 0;
+        state.students.forEach(s => {
+          const f = getFeeEntry(curMonth, s);
+          if (f.status !== 'exempt') {
+            feeDue += Number(f.amountDue || 0);
+            feePaid += Number(f.amountPaid || 0);
+          }
+        });
+        const feeRem = Math.max(0, feeDue - feePaid);
+
+        const absents = getAbsentRecords(today);
+        const pendingAbsents = absents.filter(x => !x.rec.notified);
+
+        const sampleBanner = !state.sampleDataNoticeDismissed ? `
+          <div class="soft-card rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm tint-primary border-primary-soft">
+            <div>
+              <strong>معلومات:</strong> ایپ کو فوری سمجھنے کے لیے چند مثالی طلبہ کا ڈیٹا شامل کیا گیا ہے۔ آپ اسے تبدیل/حذف کر سکتے ہیں یا <strong>بیک اپ و ترتیبات</strong> سے صاف کر کے اپنے حقیقی طلبہ شامل کر سکتے ہیں۔
+            </div>
+            <button type="button" onclick="dismissSampleNotice()" class="shrink-0 text-xs px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer hover:opacity-80">سمجھ گیا</button>
+          </div>
+        ` : '';
+
+        const sundayBanner = sunday ? `
+          <div class="soft-card rounded-2xl p-4 tint-primary border-primary-soft flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">آج اتوار ہے — ہفتہ وار چھٹی خود بخود لگ چکی ہے</h2>
+              <p class="text-xs sm:text-sm opacity-90">تمام <span class="num">${totalStudents}</span> طلبہ کی آج کی حاضری خودکار طور پر "اتوار چھٹی" درج ہے۔ آج کسی والد کو غیر حاضری کی اطلاع نہیں جائے گی۔</p>
+            </div>
+            <button type="button" onclick="switchTab('register')" class="text-xs sm:text-sm px-3.5 py-2 rounded-xl bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer shrink-0">ماہانہ رجسٹر دیکھیں</button>
+          </div>
+        ` : '';
+
+        const absentAlertBanner = (!sunday && pendingAbsents.length > 0) ? `
+          <div class="soft-card rounded-2xl p-4 tint-error border-error-soft flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold">آج <span class="num">${pendingAbsents.length}</span> غیر حاضر بچوں کے والدین کو اطلاع بھیجنا باقی ہے</h2>
+              <p class="text-xs sm:text-sm opacity-90">
+                ${pendingAbsents.map(x => escapeHtml(x.student.name)).join('، ')}
+              </p>
+            </div>
+            <button type="button" onclick="switchTab('alerts')" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--error)] text-white cursor-pointer shrink-0 hover:opacity-90">
+              والدین کو اطلاع بھیجیں
+            </button>
+          </div>
+        ` : '';
+
+        // Recent 7 days activity bars
+        const days = [];
+        const todayD = parseLocalDate(today);
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(todayD);
+          d.setDate(d.getDate() - i);
+          const ds = toDateStr(d);
+          const sun = state.settings.autoSundayHoliday && isSunday(ds);
+          let p = 0, a = 0, lines = 0;
+          if (!sun) {
+            state.students.forEach(s => {
+              const r = getEffectiveRecord(ds, s.id);
+              if (!r) return;
+              if (r.status === 'present') { p++; lines += Number(r.sabaqLines || 0); }
+              else if (r.status === 'absent') a++;
+            });
+          }
+          days.push({ ds, dayName: URDU_DAYS[d.getDay()], dayNum: d.getDate(), sun, p, a, lines });
+        }
+
+        const recentCards = days.map(d => {
+          if (d.sun) {
+            return `
+              <button type="button" onclick="jumpToDaily('${d.ds}')" class="rounded-xl p-2.5 tint-primary border border-primary-soft text-center cursor-pointer hover:opacity-85 transition">
+                <div class="text-xs font-bold">${d.dayName}</div>
+                <div class="num text-xs opacity-80">${d.dayNum}</div>
+                <div class="text-xs mt-1 font-semibold">چھٹی</div>
+              </button>`;
+          }
+          return `
+            <button type="button" onclick="jumpToDaily('${d.ds}')" class="rounded-xl p-2.5 subtle-bg border border-[var(--border)] text-center cursor-pointer hover:opacity-85 transition">
+              <div class="text-xs font-bold text-[var(--foreground)]">${d.dayName}</div>
+              <div class="num text-xs text-[var(--muted-foreground)]">${d.dayNum}</div>
+              <div class="text-xs mt-1"><span class="text-[var(--success)] font-bold num">${d.p}</span> حاضر</div>
+              ${d.a > 0 ? `<div class="text-xs text-[var(--error)] font-bold"><span class="num">${d.a}</span> غیر حاضر</div>` : `<div class="text-xs text-[var(--muted-foreground)]"><span class="num">${d.lines}</span> لائنیں</div>`}
+            </button>`;
+        }).join('');
+
+        // Top 6 students summary
+        const studentRows = state.students.slice(0, 8).map(s => {
+          const rec = getEffectiveRecord(today, s.id);
+          const fee = getFeeEntry(curMonth, s);
+          const qExam = state.exams?.[ui.examYear]?.quarterly?.[s.id];
+          return `
+            <tr class="border-b border-[var(--border)] last:border-b-0">
+              <td class="py-2.5 px-2 text-xs sm:text-sm font-semibold">${escapeHtml(s.name)}<div class="text-xs font-normal text-[var(--muted-foreground)]">${escapeHtml(s.fatherName)}</div></td>
+              <td class="py-2.5 px-2 text-xs"><span class="num">${s.currentPara}</span></td>
+              <td class="py-2.5 px-2">${getStatusBadge(rec?.status)}</td>
+              <td class="py-2.5 px-2 text-xs">${rec?.status === 'present' ? `<span class="num font-semibold">${rec.sabaqLines || 0}</span> لائنیں` : '—'}</td>
+              <td class="py-2.5 px-2 text-xs">${rec?.status === 'present' ? `<span class="num font-semibold">${rec.manzilParas || 0}</span> سپارے` : '—'}</td>
+              <td class="py-2.5 px-2">${getFeeStatusBadge(fee.status)}</td>
+              <td class="py-2.5 px-2 text-xs">${qExam ? `<span class="num font-semibold">${qExam.obtainedMarks}/${qExam.totalMarks}</span>` : '—'}</td>
+              <td class="py-2.5 px-2">
+                <button type="button" onclick="openStudentReportModal('${s.id}')" class="text-xs px-2.5 py-1 rounded-lg subtle-bg border border-[var(--border)] cursor-pointer hover:opacity-80">مکمل رپورٹ</button>
+              </td>
+            </tr>`;
+        }).join('');
+
+        return `
+          ${sampleBanner}
+          ${sundayBanner}
+          ${absentAlertBanner}
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="soft-card rounded-2xl p-3.5 sm:p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">کل حفظ کے طلبہ</div>
+              <div class="text-2xl font-bold mt-1 num text-[var(--foreground)]">${totalStudents}</div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">فعال طلبہ</div>
+            </div>
+            <div class="soft-card rounded-2xl p-3.5 sm:p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">${sunday ? 'آج کی کیفیت' : 'آج حاضر / غیر حاضر'}</div>
+              <div class="text-2xl font-bold mt-1 text-[var(--foreground)]">
+                ${sunday ? '<span class="text-base text-[var(--primary)]">اتوار چھٹی</span>' : `<span class="num text-[var(--success)]">${present}</span> <span class="text-sm text-[var(--muted-foreground)]">/</span> <span class="num text-[var(--error)]">${absent}</span>`}
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">${sunday ? 'خودکار ہفتہ وار چھٹی' : `رخصت: <span class="num">${leave}</span>`}</div>
+            </div>
+            <div class="soft-card rounded-2xl p-3.5 sm:p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">آج کی مجموعی پڑھائی</div>
+              <div class="text-2xl font-bold mt-1 text-[var(--foreground)]"><span class="num">${totalLines}</span> <span class="text-xs font-normal text-[var(--muted-foreground)]">لائنیں</span></div>
+              <div class="text-xs text-[var(--muted-foreground)] mt-1">منزل: <span class="num font-semibold">${totalManzil}</span> سپارے</div>
+            </div>
+            <div class="soft-card rounded-2xl p-3.5 sm:p-4">
+              <div class="text-xs text-[var(--muted-foreground)]">وصول شدہ فیس (${escapeHtml(formatUrduMonth(curMonth))})</div>
+              <div class="text-lg sm:text-xl font-bold mt-1 text-[var(--success)] num">${feePaid.toLocaleString('en-PK')}</div>
+              <div class="text-xs text-[var(--error)] mt-1">بقایا: <span class="num">${feeRem.toLocaleString('en-PK')}</span> روپے</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button type="button" onclick="switchTab('daily')" class="soft-card rounded-2xl p-3 text-right hover:opacity-90 cursor-pointer transition">
+              <div class="text-sm font-bold text-[var(--foreground)]">روزانہ رپورٹ درج کریں</div>
+              <div class="text-xs text-[var(--muted-foreground)]">سبق، سبقی، منزل، غلطیاں، اٹکنیں</div>
+            </button>
+            <button type="button" onclick="openStudentFormModal()" class="soft-card rounded-2xl p-3 text-right hover:opacity-90 cursor-pointer transition">
+              <div class="text-sm font-bold text-[var(--foreground)]">نیا طالب علم داخل کریں</div>
+              <div class="text-xs text-[var(--muted-foreground)]">نام، والد، واٹس ایپ نمبر، فیس</div>
+            </button>
+            <button type="button" onclick="switchTab('fees')" class="soft-card rounded-2xl p-3 text-right hover:opacity-90 cursor-pointer transition">
+              <div class="text-sm font-bold text-[var(--foreground)]">فیس وصول کریں</div>
+              <div class="text-xs text-[var(--muted-foreground)]">رسید پرنٹ و بقایا جات</div>
+            </button>
+            <button type="button" onclick="switchTab('exams')" class="soft-card rounded-2xl p-3 text-right hover:opacity-90 cursor-pointer transition">
+              <div class="text-sm font-bold text-[var(--foreground)]">امتحان کا ریکارڈ</div>
+              <div class="text-xs text-[var(--muted-foreground)]">سہ ماہی، ششماہی اور سالانہ</div>
+            </button>
+          </div>
+
+          <!-- Last 7 days strip -->
+          <section class="soft-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm sm:text-base font-bold">گزشتہ 7 دن کی حاضری (اتوار خودکار چھٹی)</h2>
+              <button type="button" onclick="switchTab('register')" class="text-xs text-[var(--primary)] font-semibold cursor-pointer hover:underline">مکمل ماہانہ رجسٹر ←</button>
+            </div>
+            <div class="grid grid-cols-3 sm:grid-cols-7 gap-2">${recentCards}</div>
+          </section>
+
+          <!-- Today's Student Snapshot -->
+          <section class="soft-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm sm:text-base font-bold">طلبہ کا آج کا خلاصہ</h2>
+              <button type="button" onclick="switchTab('students')" class="text-xs text-[var(--primary)] font-semibold cursor-pointer hover:underline">تمام طلبہ دیکھیں ←</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                    <th class="py-2 px-2">طالب علم / والد</th>
+                    <th class="py-2 px-2">سپارہ</th>
+                    <th class="py-2 px-2">آج حاضری</th>
+                    <th class="py-2 px-2">سبق</th>
+                    <th class="py-2 px-2">منزل</th>
+                    <th class="py-2 px-2">ماہانہ فیس</th>
+                    <th class="py-2 px-2">سہ ماہی</th>
+                    <th class="py-2 px-2">تفصیل</th>
+                  </tr>
+                </thead>
+                <tbody>${studentRows || `<tr><td colspan="8" class="text-center py-6 text-xs text-[var(--muted-foreground)]">ابھی کوئی طالب علم شامل نہیں ہے۔</td></tr>`}</tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ================= DAILY REPORT ================= */
+      function renderDaily() {
+        const sunday = state.settings.autoSundayHoliday && isSunday(ui.dailyDate);
+        const filtered = state.students.filter(s => {
+          const q = ui.dailySearch.trim().toLowerCase();
+          if (!q) return true;
+          return (s.name + ' ' + s.fatherName + ' ' + s.rollNo).toLowerCase().includes(q);
+        });
+
+        const cards = filtered.map(s => {
+          const rec = getEffectiveRecord(ui.dailyDate, s.id);
+          const status = rec?.status || '';
+          const absentUnnotified = status === 'absent' && !rec?.notified;
+
+          return `
+            <div class="soft-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-2 border-b border-[var(--border)]">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs px-2 py-0.5 rounded-md subtle-bg border border-[var(--border)] num">${escapeHtml(s.rollNo)}</span>
+                    <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">${escapeHtml(s.name)}</h3>
+                    <span class="text-xs text-[var(--muted-foreground)]">ولد ${escapeHtml(s.fatherName)}</span>
+                    ${getStatusBadge(status)}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">موجودہ سپارہ: <span class="num font-semibold">${s.currentPara}</span> • استاذ: ${escapeHtml(s.teacher || '—')}</div>
+                </div>
+                ${sunday ? '' : `
+                  <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="quickMarkStatus('${s.id}', 'present')" class="text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer ${status === 'present' ? 'tint-success border-success-soft font-bold' : 'subtle-bg border-[var(--border)]'}">حاضر</button>
+                    <button type="button" onclick="quickMarkStatus('${s.id}', 'absent')" class="text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer ${status === 'absent' ? 'tint-error border-error-soft font-bold' : 'subtle-bg border-[var(--border)]'}">غیر حاضر</button>
+                    <button type="button" onclick="quickMarkStatus('${s.id}', 'leave')" class="text-xs px-2.5 py-1.5 rounded-lg border cursor-pointer ${status === 'leave' ? 'tint-warning border-warning-soft font-bold' : 'subtle-bg border-[var(--border)]'}">رخصت</button>
+                    <button type="button" onclick="openDailyReportModal('${s.id}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">
+                      ${rec ? 'رپورٹ ترمیم' : 'رپورٹ درج'}
+                    </button>
+                  </div>
+                `}
+              </div>
+
+              ${sunday ? `
+                <div class="text-xs text-[var(--primary)] font-medium">اتوار کی ہفتہ وار چھٹی خودکار طور پر درج ہے۔</div>
+              ` : status === 'present' ? `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)]">
+                    <div class="font-bold text-[var(--foreground)] mb-1">سبق</div>
+                    <div>سپارہ: <span class="num font-semibold">${rec.sabaqPara || s.currentPara}</span></div>
+                    <div>سنائی گئی لائنیں: <span class="num font-bold text-[var(--success)]">${rec.sabaqLines || 0}</span></div>
+                    ${rec.sabaqSurah ? `<div>سورت/مقام: ${escapeHtml(rec.sabaqSurah)}</div>` : ''}
+                  </div>
+                  <div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)]">
+                    <div class="font-bold text-[var(--foreground)] mb-1">سبقی</div>
+                    <div>سپارہ: <span class="num font-semibold">${rec.sabqiPara || '—'}</span> • سامع: <strong>${escapeHtml(rec.sabqiSami || '—')}</strong></div>
+                    <div class="mt-0.5">غلطیاں: <span class="num font-bold text-[var(--error)]">${rec.sabqiMistakes || 0}</span> • اٹکنیں: <span class="num font-bold text-[var(--warning)]">${rec.sabqiAtkein || 0}</span></div>
+                  </div>
+                  <div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)]">
+                    <div class="font-bold text-[var(--foreground)] mb-1">منزل</div>
+                    <div>کل سپارے: <span class="num font-bold">${rec.manzilParas || 0}</span> ${rec.manzilRange ? `(${escapeHtml(rec.manzilRange)})` : ''}</div>
+                    <div>سامع: <strong>${escapeHtml(rec.manzilSami || '—')}</strong></div>
+                    <div class="mt-0.5">غلطیاں: <span class="num font-bold text-[var(--error)]">${rec.manzilMistakes || 0}</span> • اٹکنیں: <span class="num font-bold text-[var(--warning)]">${rec.manzilAtkein || 0}</span></div>
+                  </div>
+                </div>
+                ${(rec.quality || rec.notes) ? `<div class="text-xs text-[var(--muted-foreground)]">کیفیت: <strong class="text-[var(--foreground)]">${escapeHtml(rec.quality || '—')}</strong> ${rec.notes ? `• نوٹ: ${escapeHtml(rec.notes)}` : ''}</div>` : ''}
+              ` : status === 'absent' ? `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-xl p-2.5 tint-error border border-error-soft text-xs">
+                  <div>
+                    <strong>بچہ غیر حاضر ہے!</strong>
+                    ${absentUnnotified ? ' والدین کو اطلاع ابھی نہیں بھیجی گئی۔' : ` والدین کو اطلاع بھیج دی گئی (${escapeHtml(rec.notifiedAt || '')})۔`}
+                    ${rec.notes ? `<div class="opacity-85 mt-0.5">وجہ / نوٹ: ${escapeHtml(rec.notes)}</div>` : ''}
+                  </div>
+                  <button type="button" onclick="openParentAlertModal('${s.id}', '${ui.dailyDate}')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[var(--error)] text-white cursor-pointer shrink-0">
+                    ${absentUnnotified ? 'والدین کو فوراً اطلاع دیں' : 'دوبارہ پیغام دیکھیں'}
+                  </button>
+                </div>
+              ` : status === 'leave' ? `
+                <div class="rounded-xl p-2.5 tint-warning border border-warning-soft text-xs">
+                  منظور شدہ رخصت ${rec.notes ? `• ${escapeHtml(rec.notes)}` : ''}
+                </div>
+              ` : `
+                <div class="text-xs text-[var(--muted-foreground)]">اس تاریخ کی رپورٹ ابھی درج نہیں کی گئی۔ اوپر حاضر/غیر حاضر یا "رپورٹ درج" بٹن دبائیں۔</div>
+              `}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="soft-card rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="flex flex-wrap items-end gap-2.5">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">تاریخ منتخب کریں</label>
+                  <input type="date" value="${ui.dailyDate}" onchange="changeDailyDate(this.value)" class="text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                </div>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="shiftDailyDate(-1)" class="text-xs px-2.5 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">گزشتہ دن</button>
+                  <button type="button" onclick="changeDailyDate('${getTodayStr()}')" class="text-xs px-2.5 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">آج</button>
+                  <button type="button" onclick="shiftDailyDate(1)" class="text-xs px-2.5 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">اگلا دن</button>
+                </div>
+                <div class="text-xs sm:text-sm font-semibold py-2 ${sunday ? 'text-[var(--primary)]' : 'text-[var(--foreground)]'}">
+                  ${escapeHtml(formatUrduDate(ui.dailyDate))}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="text" placeholder="طالب علم تلاش کریں..." value="${escapeHtml(ui.dailySearch)}" oninput="ui.dailySearch=this.value; render();" class="text-xs sm:text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-44 sm:w-52" />
+                ${sunday ? '' : `<button type="button" onclick="markAllPresent('${ui.dailyDate}')" class="text-xs px-3 py-2 rounded-xl tint-success border border-success-soft font-semibold cursor-pointer">سب حاضر</button>`}
+                <button type="button" onclick="printDailySheet('${ui.dailyDate}')" class="text-xs px-3 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">رپورٹ پرنٹ</button>
+              </div>
+            </div>
+
+            ${sunday ? `
+              <div class="rounded-xl p-3 tint-primary border border-primary-soft text-xs sm:text-sm font-medium">
+                اتوار کی ہفتہ وار چھٹی خود بخود لگ گئی ہے! اس تاریخ کے لیے تمام طلبہ "اتوار چھٹی" شمار ہوں گے۔ (اگر ضرورت ہو تو ترتیبات میں اتوار کی خودکار چھٹی تبدیل کی جا سکتی ہے۔)
+              </div>
+            ` : ''}
+          </section>
+
+          <div class="space-y-3">${cards || `<div class="soft-card rounded-2xl p-6 text-center text-sm text-[var(--muted-foreground)]">کوئی طالب علم نہیں ملا۔</div>`}</div>
+        `;
+      }
+
+      /* ================= PARENT ALERTS ================= */
+      function renderAlerts() {
+        const sunday = state.settings.autoSundayHoliday && isSunday(ui.alertDate);
+        const absents = getAbsentRecords(ui.alertDate);
+
+        const cards = absents.map(({ student, rec }) => {
+          const msg = buildAbsentMessage(student, ui.alertDate);
+          const waNum = normalizePKPhone(student.phone);
+          const waUrl = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : '';
+          const smsUrl = student.phone ? `sms:${encodeURIComponent(student.phone)}?body=${encodeURIComponent(msg)}` : '';
+
+          return `
+            <div class="soft-card rounded-2xl p-4 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-base font-bold">${escapeHtml(student.name)}</h3>
+                    <span class="text-xs text-[var(--muted-foreground)]">ولد ${escapeHtml(student.fatherName)}</span>
+                    ${rec.notified
+                      ? `<span class="text-xs px-2 py-0.5 rounded-lg tint-success border border-success-soft font-semibold">اطلاع بھیج دی گئی</span>`
+                      : `<span class="text-xs px-2 py-0.5 rounded-lg tint-error border border-error-soft font-semibold">اطلاع باقی ہے</span>`}
+                  </div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">والد کا نمبر: <span class="num font-semibold">${escapeHtml(student.phone || 'درج نہیں')}</span></div>
+                </div>
+                <button type="button" onclick="toggleNotified('${student.id}', '${ui.alertDate}')" class="text-xs px-3 py-1.5 rounded-lg subtle-bg border border-[var(--border)] cursor-pointer shrink-0">
+                  ${rec.notified ? 'غیر ارسال شدہ کریں' : '✓ اطلاع بھیج دی گئی'}
+                </button>
+              </div>
+
+              <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] text-xs sm:text-sm whitespace-pre-line leading-relaxed">${escapeHtml(msg)}</div>
+
+              <div class="flex flex-wrap gap-2">
+                ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" onclick="markNotified('${student.id}', '${ui.alertDate}')" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl tint-success border border-success-soft hover:opacity-85">واٹس ایپ پر بھیجیں</a>` : `<span class="text-xs px-3 py-2 rounded-xl tint-warning border border-warning-soft">والد کا نمبر درست نہیں</span>`}
+                ${smsUrl ? `<a href="${smsUrl}" onclick="markNotified('${student.id}', '${ui.alertDate}')" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl tint-primary border border-primary-soft hover:opacity-85">SMS بھیجیں</a>` : ''}
+                <button type="button" onclick="copyAbsentMessage('${student.id}', '${ui.alertDate}')" class="text-xs sm:text-sm px-3.5 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer hover:opacity-85">پیغام کاپی کریں</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="soft-card rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold">بچہ چھٹی کرے تو والدین کو اطلاع</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+                  کسی بچے کو غیر حاضر نشان لگتے ہی اس کا تیار اردو پیغام یہاں آ جاتا ہے — ایک کلک سے واٹس ایپ یا SMS پر والدین کو بھیجیں۔
+                </p>
+              </div>
+              <div class="flex items-end gap-2">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">تاریخ</label>
+                  <input type="date" value="${ui.alertDate}" onchange="ui.alertDate=this.value; render();" class="text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                </div>
+              </div>
+            </div>
+            <div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+              <strong>نوٹ:</strong> یہ ایپ براہِ راست آپ کے فون یا کمپیوٹر سے واٹس ایپ / SMS کھول کر پیغام تیار کر دیتی ہے تاکہ آپ کو ماہانہ SMS گیٹ وے خرچہ نہ اٹھانا پڑے۔ اگر مستقبل میں سرور سے خودکار SMS/WhatsApp API جوڑنا چاہیں تو پیغام کا ٹیمپلیٹ "بیک اپ و ترتیبات" سے تبدیل کیا جا سکتا ہے۔
+            </div>
+          </section>
+
+          ${sunday ? `
+            <div class="soft-card rounded-2xl p-6 text-center tint-primary border-primary-soft">
+              <div class="text-base font-bold">آج اتوار ہے — ہفتہ وار چھٹی</div>
+              <div class="text-xs mt-1">اتوار کے دن کسی بچے کی غیر حاضری شمار نہیں ہوتی اور والدین کو کوئی اطلاع نہیں بھیجی جاتی۔</div>
+            </div>
+          ` : absents.length === 0 ? `
+            <div class="soft-card rounded-2xl p-6 text-center text-sm text-[var(--muted-foreground)]">
+              الحمدللہ! ${escapeHtml(formatUrduDate(ui.alertDate))} کو کوئی طالب علم غیر حاضر نہیں ہے۔
+            </div>
+          ` : `<div class="space-y-3">${cards}</div>`}
+        `;
+      }
+
+      /* ================= MONTHLY REGISTER ================= */
+      function renderRegister() {
+        const [y, m] = ui.registerMonth.split('-').map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const dayHeaders = [];
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${ui.registerMonth}-${String(d).padStart(2, '0')}`;
+          const sun = state.settings.autoSundayHoliday && isSunday(ds);
+          dayHeaders.push(`<th class="py-1.5 px-1 text-center text-xs border border-[var(--border)] ${sun ? 'tint-primary font-bold' : 'text-[var(--muted-foreground)]'}"><div class="num">${d}</div><div class="text-[11px]">${sun ? 'اتو' : URDU_DAYS[parseLocalDate(ds).getDay()].slice(0, 2)}</div></th>`);
+        }
+
+        const bodyRows = state.students.map(s => {
+          let pCount = 0, aCount = 0, lCount = 0, sunCount = 0;
+          const cells = [];
+          for (let d = 1; d <= daysInMonth; d++) {
+            const ds = `${ui.registerMonth}-${String(d).padStart(2, '0')}`;
+            const rec = getEffectiveRecord(ds, s.id);
+            const st = rec?.status || '';
+            if (st === 'sunday') {
+              sunCount++;
+              cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-primary text-xs font-bold" title="اتوار کی خودکار چھٹی">چ</td>`);
+            } else if (st === 'present') {
+              pCount++;
+              cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-success text-xs font-bold cursor-pointer" onclick="jumpToDaily('${ds}')" title="حاضر — ${rec.sabaqLines || 0} لائنیں">ح</td>`);
+            } else if (st === 'absent') {
+              aCount++;
+              cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-error text-xs font-bold cursor-pointer" onclick="jumpToDaily('${ds}')" title="غیر حاضر">غ</td>`);
+            } else if (st === 'leave') {
+              lCount++;
+              cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-warning text-xs font-bold cursor-pointer" onclick="jumpToDaily('${ds}')" title="رخصت">ر</td>`);
+            } else {
+              cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] text-[var(--muted-foreground)] text-xs cursor-pointer" onclick="jumpToDaily('${ds}')">·</td>`);
+            }
+          }
+          return `
+            <tr>
+              <td class="py-1.5 px-2 border border-[var(--border)] text-xs font-bold whitespace-nowrap sticky right-0 bg-[var(--card)]">${escapeHtml(s.name)}</td>
+              ${cells.join('')}
+              <td class="py-1.5 px-1.5 border border-[var(--border)] text-center text-xs num font-bold text-[var(--success)]">${pCount}</td>
+              <td class="py-1.5 px-1.5 border border-[var(--border)] text-center text-xs num font-bold text-[var(--error)]">${aCount}</td>
+              <td class="py-1.5 px-1.5 border border-[var(--border)] text-center text-xs num font-bold text-[var(--warning)]">${lCount}</td>
+              <td class="py-1.5 px-1.5 border border-[var(--border)] text-center text-xs num font-bold text-[var(--primary)]">${sunCount}</td>
+            </tr>`;
+        }).join('');
+
+        return `
+          <section class="soft-card rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold">ماہانہ حاضری رجسٹر — ${escapeHtml(formatUrduMonth(ui.registerMonth))}</h2>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">ہر اتوار کی چھٹی (چ) پورے مہینے میں خود بخود لگ چکی ہے۔ کسی دن پر کلک کر کے اس دن کی رپورٹ دیکھیں۔</p>
+              </div>
+              <div class="flex flex-wrap items-end gap-2">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">مہینہ منتخب کریں</label>
+                  <input type="month" value="${ui.registerMonth}" onchange="ui.registerMonth=this.value; render();" class="text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+                </div>
+                <button type="button" onclick="printMonthlyRegister()" class="text-xs sm:text-sm px-3.5 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">رجسٹر پرنٹ</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded tint-success border border-success-soft font-semibold">ح = حاضر</span>
+              <span class="px-2 py-0.5 rounded tint-error border border-error-soft font-semibold">غ = غیر حاضر</span>
+              <span class="px-2 py-0.5 rounded tint-warning border border-warning-soft font-semibold">ر = رخصت</span>
+              <span class="px-2 py-0.5 rounded tint-primary border border-primary-soft font-semibold">چ = اتوار چھٹی (خودکار)</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-right min-w-[900px]">
+                <thead>
+                  <tr>
+                    <th class="py-1.5 px-2 border border-[var(--border)] text-xs sticky right-0 bg-[var(--card)]">طالب علم</th>
+                    ${dayHeaders.join('')}
+                    <th class="py-1.5 px-1.5 border border-[var(--border)] text-xs text-[var(--success)]">حاضر</th>
+                    <th class="py-1.5 px-1.5 border border-[var(--border)] text-xs text-[var(--error)]">غیر</th>
+                    <th class="py-1.5 px-1.5 border border-[var(--border)] text-xs text-[var(--warning)]">رخصت</th>
+                    <th class="py-1.5 px-1.5 border border-[var(--border)] text-xs text-[var(--primary)]">اتوار</th>
+                  </tr>
+                </thead>
+                <tbody>${bodyRows}</tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ================= STUDENTS ================= */
+      function renderStudents() {
+        const q = ui.studentSearch.trim().toLowerCase();
+        const list = state.students.filter(s => !q || (s.name + ' ' + s.fatherName + ' ' + s.rollNo + ' ' + s.phone).toLowerCase().includes(q));
+
+        const rows = list.map(s => `
+          <div class="soft-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs px-2 py-0.5 rounded-md subtle-bg border border-[var(--border)] num">${escapeHtml(s.rollNo)}</span>
+                <h3 class="text-base font-bold text-[var(--foreground)]">${escapeHtml(s.name)}</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">ولد ${escapeHtml(s.fatherName)}</span>
+              </div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+                <span>واٹس ایپ: <span class="num font-semibold text-[var(--foreground)]">${escapeHtml(s.phone || '—')}</span></span>
+                <span>موجودہ سپارہ: <span class="num font-semibold text-[var(--foreground)]">${s.currentPara}</span></span>
+                <span>استاذ: <strong class="text-[var(--foreground)]">${escapeHtml(s.teacher || '—')}</strong></span>
+                <span>ماہانہ فیس: <span class="font-semibold text-[var(--foreground)]">${s.monthlyFee > 0 ? `<span class="num">${s.monthlyFee}</span> روپے` : 'معاف'}</span></span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+              <button type="button" onclick="openStudentReportModal('${s.id}')" class="text-xs px-3 py-1.5 rounded-lg tint-primary border border-primary-soft font-semibold cursor-pointer">مکمل رپورٹ</button>
+              <button type="button" onclick="openStudentFormModal('${s.id}')" class="text-xs px-3 py-1.5 rounded-lg subtle-bg border border-[var(--border)] cursor-pointer">ترمیم</button>
+              <button type="button" onclick="confirmDeleteStudent('${s.id}')" class="text-xs px-3 py-1.5 rounded-lg tint-error border border-error-soft cursor-pointer">حذف</button>
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <section class="soft-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold">طلبہ کا ریکارڈ (کل: <span class="num">${state.students.length}</span>)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">یہاں سے نیا طالب علم داخل کریں، معلومات تبدیل کریں یا مکمل پیشرفت رپورٹ پرنٹ کریں۔</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" placeholder="نام، والد یا رول نمبر..." value="${escapeHtml(ui.studentSearch)}" oninput="ui.studentSearch=this.value; render();" class="text-xs sm:text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] w-48" />
+              <button type="button" onclick="openStudentFormModal()" class="text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">+ نیا طالب علم</button>
+            </div>
+          </section>
+          <div class="space-y-2.5">${rows || `<div class="soft-card rounded-2xl p-6 text-center text-sm text-[var(--muted-foreground)]">کوئی طالب علم نہیں ملا۔</div>`}</div>
+        `;
+      }
+
+      /* ================= FEES ================= */
+      function renderFees() {
+        let totalDue = 0, totalPaid = 0, paidCount = 0, unpaidCount = 0, exemptCount = 0;
+        const rowsData = state.students.map(s => {
+          const f = getFeeEntry(ui.feeMonth, s);
+          if (f.status === 'exempt') exemptCount++;
+          else {
+            totalDue += Number(f.amountDue || 0);
+            totalPaid += Number(f.amountPaid || 0);
+            if (f.status === 'paid') paidCount++;
+            else unpaidCount++;
+          }
+          return { s, f };
+        });
+        const totalRem = Math.max(0, totalDue - totalPaid);
+
+        const filtered = rowsData.filter(({ f }) => ui.feeFilter === 'all' || f.status === ui.feeFilter || (ui.feeFilter === 'due' && (f.status === 'unpaid' || f.status === 'partial')));
+
+        const trs = filtered.map(({ s, f }) => {
+          const rem = f.status === 'exempt' ? 0 : Math.max(0, Number(f.amountDue || 0) - Number(f.amountPaid || 0));
+          return `
+            <tr class="border-b border-[var(--border)] last:border-b-0">
+              <td class="py-2.5 px-2 text-xs sm:text-sm font-semibold">${escapeHtml(s.name)}<div class="text-xs font-normal text-[var(--muted-foreground)]">ولد ${escapeHtml(s.fatherName)} • رول <span class="num">${escapeHtml(s.rollNo)}</span></div></td>
+              <td class="py-2.5 px-2 text-xs num">${Number(f.amountDue || 0).toLocaleString('en-PK')}</td>
+              <td class="py-2.5 px-2 text-xs num text-[var(--success)] font-bold">${Number(f.amountPaid || 0).toLocaleString('en-PK')}</td>
+              <td class="py-2.5 px-2 text-xs num text-[var(--error)] font-bold">${rem.toLocaleString('en-PK')}</td>
+              <td class="py-2.5 px-2">${getFeeStatusBadge(f.status)}</td>
+              <td class="py-2.5 px-2 text-xs">${f.paidDate ? `<span class="num">${f.paidDate}</span>` : '—'}</td>
+              <td class="py-2.5 px-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="openFeeModal('${s.id}')" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-medium">وصول / ترمیم</button>
+                  ${f.amountPaid > 0 ? `<button type="button" onclick="printFeeReceipt('${s.id}', '${ui.feeMonth}')" class="text-xs px-2.5 py-1 rounded-lg subtle-bg border border-[var(--border)] cursor-pointer">رسید پرنٹ</button>` : ''}
+                  ${rem > 0 && s.phone ? `<a href="https://wa.me/${normalizePKPhone(s.phone)}?text=${encodeURIComponent(`السلام علیکم! محترم والد صاحب (${s.fatherName})، ${state.settings.madrasaName} ${state.settings.city} کی طرف سے یاددہانی ہے کہ ${s.name} کی ماہ ${formatUrduMonth(ui.feeMonth)} کی فیس ${rem} روپے باقی ہے۔ براہ کرم جلد جمع فرمائیں۔ جزاک اللہ خیراً۔`)}" target="_blank" rel="noopener" class="text-xs px-2.5 py-1 rounded-lg tint-success border border-success-soft">یاددہانی</a>` : ''}
+                </div>
+              </td>
+            </tr>`;
+        }).join('');
+
+        return `
+          <section class="soft-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold">فیس کا ریکارڈ — ${escapeHtml(formatUrduMonth(ui.feeMonth))}</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">وصولی، بقایا جات، فیس معافی، رسید پرنٹ اور واٹس ایپ یاددہانی۔</p>
+            </div>
+            <div class="flex flex-wrap items-end gap-2">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مہینہ</label>
+                <input type="month" value="${ui.feeMonth}" onchange="ui.feeMonth=this.value; render();" class="text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+              </div>
+              <select onchange="ui.feeFilter=this.value; render();" class="text-xs sm:text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="all" ${ui.feeFilter === 'all' ? 'selected' : ''}>تمام طلبہ</option>
+                <option value="due" ${ui.feeFilter === 'due' ? 'selected' : ''}>باقی / جزوی ادا</option>
+                <option value="paid" ${ui.feeFilter === 'paid' ? 'selected' : ''}>ادا شدہ</option>
+                <option value="exempt" ${ui.feeFilter === 'exempt' ? 'selected' : ''}>فیس معاف</option>
+              </select>
+            </div>
+          </section>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="soft-card rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">کل متوقع فیس</div>
+              <div class="text-xl font-bold mt-1 num">${totalDue.toLocaleString('en-PK')}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">روپے</div>
+            </div>
+            <div class="soft-card rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">وصول شدہ</div>
+              <div class="text-xl font-bold mt-1 num text-[var(--success)]">${totalPaid.toLocaleString('en-PK')}</div>
+              <div class="text-xs text-[var(--muted-foreground)]"><span class="num">${paidCount}</span> طلبہ مکمل</div>
+            </div>
+            <div class="soft-card rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">بقایا فیس</div>
+              <div class="text-xl font-bold mt-1 num text-[var(--error)]">${totalRem.toLocaleString('en-PK')}</div>
+              <div class="text-xs text-[var(--muted-foreground)]"><span class="num">${unpaidCount}</span> طلبہ باقی</div>
+            </div>
+            <div class="soft-card rounded-2xl p-3.5">
+              <div class="text-xs text-[var(--muted-foreground)]">فیس معاف</div>
+              <div class="text-xl font-bold mt-1 num text-[var(--primary)]">${exemptCount}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">مستحق طلبہ</div>
+            </div>
+          </div>
+
+          <section class="soft-card rounded-2xl p-4 overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[700px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                  <th class="py-2 px-2">طالب علم</th>
+                  <th class="py-2 px-2">واجب الادا</th>
+                  <th class="py-2 px-2">وصول شدہ</th>
+                  <th class="py-2 px-2">بقایا</th>
+                  <th class="py-2 px-2">کیفیت</th>
+                  <th class="py-2 px-2">تاریخ وصولی</th>
+                  <th class="py-2 px-2">عمل</th>
+                </tr>
+              </thead>
+              <tbody>${trs || `<tr><td colspan="7" class="text-center py-6 text-xs text-[var(--muted-foreground)]">اس فلٹر میں کوئی ریکارڈ نہیں ہے۔</td></tr>`}</tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      /* ================= EXAMS ================= */
+      function renderExams() {
+        const yearExams = state.exams?.[ui.examYear] || {};
+        const currentExamMap = yearExams[ui.examType] || {};
+
+        // Average comparison across 3 exam types
+        const avgOf = (type) => {
+          const map = yearExams[type] || {};
+          const vals = Object.values(map).map(e => (Number(e.totalMarks) > 0 ? (Number(e.obtainedMarks) / Number(e.totalMarks)) * 100 : 0));
+          if (!vals.length) return 0;
+          return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+        };
+
+        const qAvg = avgOf('quarterly');
+        const hAvg = avgOf('halfyearly');
+        const aAvg = avgOf('annual');
+
+        const chartSvg = `
+          <div class="grid grid-cols-3 gap-3 items-end pt-2">
+            ${[
+              { label: 'سہ ماہی اوسط', val: qAvg, id: 'quarterly' },
+              { label: 'ششماہی اوسط', val: hAvg, id: 'halfyearly' },
+              { label: 'سالانہ اوسط', val: aAvg, id: 'annual' }
+            ].map(item => `
+              <button type="button" onclick="ui.examType='${item.id}'; render();" class="text-center cursor-pointer group">
+                <div class="h-24 flex items-end justify-center">
+                  <div class="w-12 sm:w-16 rounded-t-xl transition-all ${ui.examType === item.id ? 'bg-[var(--primary)]' : 'bg-[var(--success)] opacity-70 group-hover:opacity-100'}" style="height:${Math.max(8, item.val)}%;"></div>
+                </div>
+                <div class="num text-sm font-bold mt-1.5">${item.val}%</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${item.label}</div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        const trs = state.students.map(s => {
+          const ex = currentExamMap[s.id];
+          const pct = ex && Number(ex.totalMarks) > 0 ? Math.round((Number(ex.obtainedMarks) / Number(ex.totalMarks)) * 100) : null;
+          const grade = pct !== null ? getExamGrade(pct) : null;
+          return `
+            <tr class="border-b border-[var(--border)] last:border-b-0">
+              <td class="py-2.5 px-2 text-xs sm:text-sm font-semibold">${escapeHtml(s.name)}<div class="text-xs font-normal text-[var(--muted-foreground)]">ولد ${escapeHtml(s.fatherName)}</div></td>
+              <td class="py-2.5 px-2 text-xs">${ex ? escapeHtml(ex.parasTested || '—') : '—'}</td>
+              <td class="py-2.5 px-2 text-xs num">${ex ? `${ex.sabaqMarks ?? '—'} / ${ex.manzilMarks ?? '—'} / ${ex.tajweedMarks ?? '—'}` : '—'}</td>
+              <td class="py-2.5 px-2 text-xs font-bold num">${ex ? `${ex.obtainedMarks} / ${ex.totalMarks}` : '—'}</td>
+              <td class="py-2.5 px-2 text-xs">${pct !== null ? `<span class="num font-bold">${pct}%</span>` : '—'}</td>
+              <td class="py-2.5 px-2">${grade ? `<span class="text-xs px-2 py-0.5 rounded-lg border font-semibold ${grade.cls}">${grade.label}</span>` : '<span class="text-xs text-[var(--muted-foreground)]">درج نہیں</span>'}</td>
+              <td class="py-2.5 px-2 text-xs">${ex ? escapeHtml(ex.remarks || '—') : '—'}</td>
+              <td class="py-2.5 px-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="openExamModal('${s.id}')" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">${ex ? 'ترمیم' : 'نمبر درج'}</button>
+                  ${ex ? `<button type="button" onclick="printResultCard('${s.id}', '${ui.examYear}', '${ui.examType}')" class="text-xs px-2.5 py-1 rounded-lg subtle-bg border border-[var(--border)] cursor-pointer">رزلٹ کارڈ</button>` : ''}
+                </div>
+              </td>
+            </tr>`;
+        }).join('');
+
+        return `
+          <section class="soft-card rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 class="text-base font-bold">امتحانات کا ریکارڈ — ${EXAM_TYPES[ui.examType].label} (<span class="num">${ui.examYear}</span>)</h2>
+                <p class="text-xs text-[var(--muted-foreground)]">سہ ماہی، ششماہی اور سالانہ تینوں امتحانات کے الگ الگ نمبر، فیصد، درجہ اور رزلٹ کارڈ۔</p>
+              </div>
+              <div class="flex flex-wrap items-end gap-2">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">تعلیمی سال</label>
+                  <select onchange="ui.examYear=this.value; render();" class="text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] num">
+                    ${[2025, 2026, 2027, 2028].map(yr => `<option value="${yr}" ${String(yr) === String(ui.examYear) ? 'selected' : ''}>${yr}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${Object.values(EXAM_TYPES).map(t => `
+                <button type="button" onclick="ui.examType='${t.id}'; render();" class="text-xs sm:text-sm px-3.5 py-2 rounded-xl border cursor-pointer ${ui.examType === t.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'subtle-bg border-[var(--border)] text-[var(--foreground)]'}">
+                  ${t.label}
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="soft-card rounded-2xl p-4">
+            <h3 class="text-sm font-bold mb-1">تینوں امتحانات کا تقابلی جائزہ (اوسط فیصد)</h3>
+            ${chartSvg}
+          </section>
+
+          <section class="soft-card rounded-2xl p-4 overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[760px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                  <th class="py-2 px-2">طالب علم</th>
+                  <th class="py-2 px-2">نصاب / سپارے</th>
+                  <th class="py-2 px-2">سبق / منزل / تجوید</th>
+                  <th class="py-2 px-2">حاصل / کل نمبر</th>
+                  <th class="py-2 px-2">فیصد</th>
+                  <th class="py-2 px-2">درجہ</th>
+                  <th class="py-2 px-2">تاثرات</th>
+                  <th class="py-2 px-2">عمل</th>
+                </tr>
+              </thead>
+              <tbody>${trs}</tbody>
+            </table>
+          </section>
+        `;
+      }
+
+      /* ================= SETTINGS & BACKUP ================= */
+      function renderSettings() {
+        return `
+          <section class="soft-card rounded-2xl p-4 sm:p-5 space-y-4">
+            <h2 class="text-base font-bold">مدرسے کی معلومات اور ترتیبات</h2>
+            <form onsubmit="saveSettingsForm(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مدرسے کا نام</label>
+                <input name="madrasaName" type="text" required value="${escapeHtml(state.settings.madrasaName)}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">شہر</label>
+                <input name="city" type="text" required value="${escapeHtml(state.settings.city)}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مہتمم / قاری صاحب کا نام</label>
+                <input name="principal" type="text" value="${escapeHtml(state.settings.principal || '')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">مدرسہ رابطہ نمبر</label>
+                <input name="phone" type="tel" value="${escapeHtml(state.settings.phone || '')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div class="sm:col-span-2 flex items-center gap-2.5 p-3 rounded-xl subtle-bg border border-[var(--border)]">
+                <input id="autoSundayChk" name="autoSundayHoliday" type="checkbox" ${state.settings.autoSundayHoliday ? 'checked' : ''} class="w-4 h-4 accent-[var(--primary)]" />
+                <label for="autoSundayChk" class="text-xs sm:text-sm font-semibold cursor-pointer">اتوار کی چھٹی خود بخود لگ جائے (تمام مہینوں اور روزانہ رپورٹ میں)</label>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">غیر حاضری پر والدین کے پیغام کا نمونہ (ٹیگز: {student}, {father}, {roll}, {date}, {madrasa}, {city})</label>
+                <textarea name="absentMessageTemplate" rows="5" class="w-full text-xs sm:text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] leading-relaxed">${escapeHtml(state.settings.absentMessageTemplate || '')}</textarea>
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="text-sm font-semibold px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">ترتیبات محفوظ کریں</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="soft-card rounded-2xl p-4 sm:p-5 space-y-3">
+            <h2 class="text-base font-bold">ڈیٹا بیک اپ اور بحالی</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">تمام طلبہ، روزانہ رپورٹس، فیس اور امتحانات کا مکمل ڈیٹا ایک فائل میں ڈاؤنلوڈ کر کے محفوظ رکھیں۔ کسی دوسرے موبائل یا کمپیوٹر پر یہی فائل بحال کر سکتے ہیں۔</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="exportBackup()" class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl tint-success border border-success-soft cursor-pointer">بیک اپ ڈاؤنلوڈ کریں (JSON)</button>
+              <label class="text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl tint-primary border border-primary-soft cursor-pointer">
+                بیک اپ بحال کریں
+                <input type="file" accept="application/json,.json" onchange="importBackup(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="confirmClearAllData()" class="text-xs sm:text-sm px-4 py-2.5 rounded-xl tint-error border border-error-soft cursor-pointer">تمام نمونہ ڈیٹا صاف کریں</button>
+              <button type="button" onclick="confirmResetSeed()" class="text-xs sm:text-sm px-4 py-2.5 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">مثالی ڈیٹا دوبارہ لوڈ کریں</button>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ================= MODALS ================= */
+      function openModal(title, bodyHtml) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = bodyHtml;
+        document.getElementById('modalOverlay').classList.remove('hidden');
+      }
+
+      window.closeModal = function () {
+        document.getElementById('modalOverlay').classList.add('hidden');
+      };
+
+      window.handleOverlayClick = function (e) {
+        if (e.target.id === 'modalOverlay') closeModal();
+      };
+
+      window.openDailyQuickAdd = function () {
+        if (!state.students.length) {
+          showToast('پہلے کم از کم ایک طالب علم شامل کریں');
+          switchTab('students');
+          return;
+        }
+        const today = getTodayStr();
+        if (state.settings.autoSundayHoliday && isSunday(today)) {
+          showToast('آج اتوار ہے — ہفتہ وار چھٹی خودکار طور پر لگی ہوئی ہے');
+          switchTab('daily');
+          return;
+        }
+        ui.dailyDate = today;
+        openDailyReportModal(state.students[0].id, true);
+      };
+
+      window.openDailyReportModal = function (studentId, showStudentPicker = false) {
+        const s = state.students.find(x => x.id === studentId) || state.students[0];
+        if (!s) return;
+        const r = state.dailyReports?.[ui.dailyDate]?.[s.id] || {
+          status: 'present',
+          sabaqPara: s.currentPara || 1,
+          sabaqLines: 12,
+          sabaqSurah: '',
+          sabqiPara: Math.max(1, (s.currentPara || 1) - 1),
+          sabqiSami: s.teacher || '',
+          sabqiMistakes: 0,
+          sabqiAtkein: 0,
+          manzilParas: 1,
+          manzilRange: '',
+          manzilSami: s.teacher || '',
+          manzilMistakes: 0,
+          manzilAtkein: 0,
+          quality: 'اچھا',
+          notes: '',
+          notified: false,
+          notifiedAt: ''
+        };
+
+        const pickerHtml = showStudentPicker ? `
+          <div>
+            <label class="block text-xs text-[var(--muted-foreground)] mb-1">طالب علم منتخب کریں</label>
+            <select name="studentId" onchange="openDailyReportModal(this.value, true)" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              ${state.students.map(st => `<option value="${st.id}" ${st.id === s.id ? 'selected' : ''}>${escapeHtml(st.rollNo)} — ${escapeHtml(st.name)} (ولد ${escapeHtml(st.fatherName)})</option>`).join('')}
+            </select>
+          </div>
+        ` : `<input type="hidden" name="studentId" value="${s.id}" />`;
+
+        openModal(`روزانہ رپورٹ: ${s.name} — ${formatUrduDate(ui.dailyDate)}`, `
+          <form onsubmit="saveDailyReportForm(event)" class="space-y-4">
+            ${pickerHtml}
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">حاضری کی کیفیت</label>
+                <select name="status" id="dailyStatusSelect" onchange="toggleDailySections(this.value)" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                  <option value="present" ${r.status === 'present' ? 'selected' : ''}>حاضر</option>
+                  <option value="absent" ${r.status === 'absent' ? 'selected' : ''}>غیر حاضر (والدین کو اطلاع)</option>
+                  <option value="leave" ${r.status === 'leave' ? 'selected' : ''}>منظور شدہ رخصت</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">کیفیت / تاثرات</label>
+                <select name="quality" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                  ${GRADE_OPTIONS.map(g => `<option value="${g}" ${r.quality === g ? 'selected' : ''}>${g}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+
+            <div id="dailyPresentFields" class="space-y-3 ${r.status === 'present' ? '' : 'hidden'}">
+              <!-- Sabaq -->
+              <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] space-y-2.5">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">سبق (نیا سبق)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">سپارہ نمبر (1–30)</label>
+                    <input name="sabaqPara" type="number" min="1" max="30" value="${r.sabaqPara || s.currentPara}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">سبق کی کتنی لائنیں سنائیں؟</label>
+                    <input name="sabaqLines" type="number" min="0" max="300" value="${r.sabaqLines ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] font-bold" />
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">سورت / رکوع (اختیاری)</label>
+                    <input name="sabaqSurah" type="text" value="${escapeHtml(r.sabaqSurah || '')}" placeholder="مثلاً سورۃ البقرہ" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sabqi -->
+              <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] space-y-2.5">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">سبقی</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">سبقی کا سپارہ</label>
+                    <input name="sabqiPara" type="number" min="1" max="30" value="${r.sabqiPara || Math.max(1, s.currentPara - 1)}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">سامع کون ہے؟</label>
+                    <input name="sabqiSami" type="text" list="samiList" value="${escapeHtml(r.sabqiSami || '')}" placeholder="نام لکھیں" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">غلطیاں</label>
+                    <input name="sabqiMistakes" type="number" min="0" value="${r.sabqiMistakes ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">اٹکنیں</label>
+                    <input name="sabqiAtkein" type="number" min="0" value="${r.sabqiAtkein ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Manzil -->
+              <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] space-y-2.5">
+                <h3 class="text-sm font-bold text-[var(--foreground)]">منزل (دہرائی)</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">منزل کے کتنے سپارے؟</label>
+                    <input name="manzilParas" type="number" min="0" max="30" step="0.25" value="${r.manzilParas ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">کون سے سپارے؟ (مثلاً 1 تا 2)</label>
+                    <input name="manzilRange" type="text" value="${escapeHtml(r.manzilRange || '')}" placeholder="مثلاً 1 تا 2" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">سامع کون ہے؟</label>
+                    <input name="manzilSami" type="text" list="samiList" value="${escapeHtml(r.manzilSami || '')}" placeholder="نام لکھیں" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">غلطیاں</label>
+                    <input name="manzilMistakes" type="number" min="0" value="${r.manzilMistakes ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                  <div>
+                    <label class="block text-xs text-[var(--muted-foreground)] mb-1">اٹکنیں</label>
+                    <input name="manzilAtkein" type="number" min="0" value="${r.manzilAtkein ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">استاذ کا نوٹ / ریمارکس</label>
+              <input name="notes" type="text" value="${escapeHtml(r.notes || '')}" placeholder="اختیاری نوٹ یا چھٹی کی وجہ" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">منسوخ</button>
+              <button type="submit" class="text-sm font-semibold px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">رپورٹ محفوظ کریں</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.toggleDailySections = function (status) {
+        const el = document.getElementById('dailyPresentFields');
+        if (el) el.classList.toggle('hidden', status !== 'present');
+      };
+
+      window.saveDailyReportForm = function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const studentId = fd.get('studentId');
+        const status = fd.get('status');
+        const existing = state.dailyReports?.[ui.dailyDate]?.[studentId];
+
+        if (!state.dailyReports[ui.dailyDate]) state.dailyReports[ui.dailyDate] = {};
+        state.dailyReports[ui.dailyDate][studentId] = {
+          status,
+          sabaqPara: Number(fd.get('sabaqPara') || 0),
+          sabaqLines: Number(fd.get('sabaqLines') || 0),
+          sabaqSurah: String(fd.get('sabaqSurah') || '').trim(),
+          sabqiPara: Number(fd.get('sabqiPara') || 0),
+          sabqiSami: String(fd.get('sabqiSami') || '').trim(),
+          sabqiMistakes: Number(fd.get('sabqiMistakes') || 0),
+          sabqiAtkein: Number(fd.get('sabqiAtkein') || 0),
+          manzilParas: Number(fd.get('manzilParas') || 0),
+          manzilRange: String(fd.get('manzilRange') || '').trim(),
+          manzilSami: String(fd.get('manzilSami') || '').trim(),
+          manzilMistakes: Number(fd.get('manzilMistakes') || 0),
+          manzilAtkein: Number(fd.get('manzilAtkein') || 0),
+          quality: String(fd.get('quality') || 'اچھا'),
+          notes: String(fd.get('notes') || '').trim(),
+          notified: status === 'absent' ? Boolean(existing?.notified && existing?.status === 'absent') : false,
+          notifiedAt: status === 'absent' ? (existing?.notifiedAt || '') : ''
+        };
+
+        // Keep student currentPara updated if higher sabaq para entered
+        const st = state.students.find(x => x.id === studentId);
+        if (status === 'present' && st && Number(fd.get('sabaqPara')) > 0) {
+          st.currentPara = Number(fd.get('sabaqPara'));
+        }
+
+        saveState();
+        closeModal();
+        render();
+        showToast('روزانہ رپورٹ محفوظ ہو گئی');
+
+        if (status === 'absent') {
+          openParentAlertModal(studentId, ui.dailyDate);
+        }
+      };
+
+      window.openParentAlertModal = function (studentId, dateStr) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        const msg = buildAbsentMessage(s, dateStr);
+        const waNum = normalizePKPhone(s.phone);
+        const waUrl = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}` : '';
+        const smsUrl = s.phone ? `sms:${encodeURIComponent(s.phone)}?body=${encodeURIComponent(msg)}` : '';
+
+        openModal(`والدین کو غیر حاضری کی اطلاع — ${s.name}`, `
+          <div class="space-y-3">
+            <div class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              والد کا نام: <strong class="text-[var(--foreground)]">${escapeHtml(s.fatherName)}</strong> •
+              نمبر: <span class="num font-semibold text-[var(--foreground)]">${escapeHtml(s.phone || 'درج نہیں')}</span>
+            </div>
+            <div class="rounded-xl p-3.5 subtle-bg border border-[var(--border)] text-sm whitespace-pre-line leading-relaxed">${escapeHtml(msg)}</div>
+            <div class="flex flex-wrap gap-2">
+              ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener" onclick="markNotified('${s.id}', '${dateStr}'); closeModal();" class="text-sm font-semibold px-4 py-2.5 rounded-xl tint-success border border-success-soft hover:opacity-85">واٹس ایپ پر بھیجیں</a>` : ''}
+              ${smsUrl ? `<a href="${smsUrl}" onclick="markNotified('${s.id}', '${dateStr}'); closeModal();" class="text-sm font-semibold px-4 py-2.5 rounded-xl tint-primary border border-primary-soft hover:opacity-85">SMS بھیجیں</a>` : ''}
+              <button type="button" onclick="copyAbsentMessage('${s.id}', '${dateStr}')" class="text-sm px-4 py-2.5 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">پیغام کاپی کریں</button>
+              <button type="button" onclick="markNotified('${s.id}', '${dateStr}'); closeModal();" class="text-sm px-4 py-2.5 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">✓ اطلاع بھیج دی گئی</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.openStudentFormModal = function (studentId = '') {
+        const s = studentId ? state.students.find(x => x.id === studentId) : null;
+        const nextRoll = String(100 + state.students.length + 1);
+        openModal(s ? `طالب علم میں ترمیم: ${s.name}` : 'نیا طالب علم داخل کریں', `
+          <form onsubmit="saveStudentForm(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="hidden" name="id" value="${s ? s.id : ''}" />
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">طالب علم کا نام *</label>
+              <input name="name" required type="text" value="${escapeHtml(s?.name || '')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">والد کا نام *</label>
+              <input name="fatherName" required type="text" value="${escapeHtml(s?.fatherName || '')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">رول نمبر</label>
+              <input name="rollNo" type="text" value="${escapeHtml(s?.rollNo || nextRoll)}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">والد کا واٹس ایپ / موبائل نمبر *</label>
+              <input name="phone" required type="tel" placeholder="03001234567" value="${escapeHtml(s?.phone || '')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">موجودہ سپارہ (1–30)</label>
+              <input name="currentPara" type="number" min="1" max="30" value="${s?.currentPara || 1}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">استاذ / قاری کا نام</label>
+              <input name="teacher" list="samiList" type="text" value="${escapeHtml(s?.teacher || 'قاری عبد الرحمٰن')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">ماہانہ فیس (روپے — معاف ہو تو 0)</label>
+              <input name="monthlyFee" type="number" min="0" value="${s?.monthlyFee ?? 1500}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">تاریخِ داخلہ</label>
+              <input name="admissionDate" type="date" value="${s?.admissionDate || getTodayStr()}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+            <div class="sm:col-span-2 flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">منسوخ</button>
+              <button type="submit" class="text-sm font-semibold px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">محفوظ کریں</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.saveStudentForm = function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const id = String(fd.get('id') || '').trim();
+        const data = {
+          id: id || `stu_${Date.now()}`,
+          name: String(fd.get('name')).trim(),
+          fatherName: String(fd.get('fatherName')).trim(),
+          rollNo: String(fd.get('rollNo') || '').trim() || String(state.students.length + 1),
+          phone: String(fd.get('phone') || '').trim(),
+          currentPara: Number(fd.get('currentPara') || 1),
+          teacher: String(fd.get('teacher') || '').trim(),
+          monthlyFee: Number(fd.get('monthlyFee') || 0),
+          admissionDate: String(fd.get('admissionDate') || getTodayStr()),
+          active: true
+        };
+        if (id) {
+          const idx = state.students.findIndex(x => x.id === id);
+          if (idx >= 0) state.students[idx] = data;
+        } else {
+          state.students.push(data);
+        }
+        saveState();
+        closeModal();
+        render();
+        showToast(id ? 'طالب علم کی معلومات اپڈیٹ ہو گئیں' : 'نیا طالب علم شامل ہو گیا');
+      };
+
+      window.openFeeModal = function (studentId) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        const f = getFeeEntry(ui.feeMonth, s);
+        openModal(`فیس ریکارڈ: ${s.name} (${formatUrduMonth(ui.feeMonth)})`, `
+          <form onsubmit="saveFeeForm(event)" class="space-y-3">
+            <input type="hidden" name="studentId" value="${s.id}" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">واجب الادا فیس (روپے)</label>
+                <input name="amountDue" type="number" min="0" value="${f.amountDue}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">وصول شدہ رقم (روپے)</label>
+                <input name="amountPaid" type="number" min="0" value="${f.amountPaid || f.amountDue}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">کیفیت</label>
+                <select name="status" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+                  <option value="paid" ${f.status === 'paid' ? 'selected' : ''}>مکمل ادا شدہ</option>
+                  <option value="partial" ${f.status === 'partial' ? 'selected' : ''}>جزوی ادا</option>
+                  <option value="unpaid" ${f.status === 'unpaid' ? 'selected' : ''}>باقی</option>
+                  <option value="exempt" ${f.status === 'exempt' ? 'selected' : ''}>فیس معاف</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">تاریخ وصولی</label>
+                <input name="paidDate" type="date" value="${f.paidDate || getTodayStr()}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">نوٹ (مثلاً نقد وصول / رعایت)</label>
+                <input name="note" type="text" value="${escapeHtml(f.note || '')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">منسوخ</button>
+              <button type="submit" class="text-sm font-semibold px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">محفوظ کریں</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.saveFeeForm = function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const studentId = fd.get('studentId');
+        const st = state.students.find(x => x.id === studentId);
+        const amountDue = Number(fd.get('amountDue') || 0);
+        let amountPaid = Number(fd.get('amountPaid') || 0);
+        let status = String(fd.get('status'));
+        if (status === 'exempt') amountPaid = 0;
+        else if (status === 'unpaid') amountPaid = 0;
+        else if (amountDue > 0 && amountPaid >= amountDue) status = 'paid';
+        else if (amountPaid > 0 && amountPaid < amountDue) status = 'partial';
+
+        if (!state.fees[ui.feeMonth]) state.fees[ui.feeMonth] = {};
+        const prev = state.fees[ui.feeMonth][studentId];
+        state.fees[ui.feeMonth][studentId] = {
+          amountDue,
+          amountPaid,
+          status,
+          paidDate: (status === 'paid' || status === 'partial') ? String(fd.get('paidDate') || getTodayStr()) : '',
+          receiptNo: (amountPaid > 0) ? (prev?.receiptNo || `${ui.feeMonth.replace('-', '')}-${st?.rollNo || '01'}`) : '',
+          note: String(fd.get('note') || '').trim()
+        };
+        saveState();
+        closeModal();
+        render();
+        showToast('فیس ریکارڈ محفوظ ہو گیا');
+      };
+
+      window.openExamModal = function (studentId) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        const ex = state.exams?.[ui.examYear]?.[ui.examType]?.[studentId] || {
+          parasTested: `1 تا ${s.currentPara}`,
+          sabaqMarks: 25,
+          manzilMarks: 40,
+          tajweedMarks: 15,
+          totalMarks: 100,
+          obtainedMarks: 80,
+          examiner: s.teacher || '',
+          date: getTodayStr(),
+          remarks: ''
+        };
+
+        openModal(`${EXAM_TYPES[ui.examType].label} (${ui.examYear}) — ${s.name}`, `
+          <form onsubmit="saveExamForm(event)" class="space-y-3">
+            <input type="hidden" name="studentId" value="${s.id}" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">امتحانی نصاب / سپارے</label>
+                <input name="parasTested" type="text" value="${escapeHtml(ex.parasTested || '')}" placeholder="مثلاً 1 تا 10" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">امتحان کی تاریخ</label>
+                <input name="date" type="date" value="${ex.date || getTodayStr()}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+            </div>
+
+            <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] space-y-2">
+              <div class="text-xs font-bold">نمبرات کی تفصیل (تبدیل کرنے پر کل نمبر خود جمع ہوں گے)</div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">سبق و سبقی (30)</label>
+                  <input id="exSabaq" name="sabaqMarks" type="number" min="0" value="${ex.sabaqMarks ?? 0}" oninput="recalcExamTotal()" class="w-full text-sm px-2.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">منزل (50)</label>
+                  <input id="exManzil" name="manzilMarks" type="number" min="0" value="${ex.manzilMarks ?? 0}" oninput="recalcExamTotal()" class="w-full text-sm px-2.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">تجوید/تلفظ (20)</label>
+                  <input id="exTajweed" name="tajweedMarks" type="number" min="0" value="${ex.tajweedMarks ?? 0}" oninput="recalcExamTotal()" class="w-full text-sm px-2.5 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">حاصل کردہ نمبر</label>
+                <input id="exObtained" name="obtainedMarks" type="number" min="0" value="${ex.obtainedMarks ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">کل نمبر</label>
+                <input name="totalMarks" type="number" min="1" value="${ex.totalMarks || 100}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label class="block text-xs text-[var(--muted-foreground)] mb-1">ممتحن کا نام</label>
+                <input name="examiner" list="samiList" type="text" value="${escapeHtml(ex.examiner || '')}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-[var(--muted-foreground)] mb-1">ممتحن کے تاثرات</label>
+              <input name="remarks" type="text" value="${escapeHtml(ex.remarks || '')}" placeholder="مثلاً بہترین کارکردگی / منزل مزید پختہ کریں" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]" />
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">منسوخ</button>
+              <button type="submit" class="text-sm font-semibold px-5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">نتیجہ محفوظ کریں</button>
+            </div>
+          </form>
+        `);
+      };
+
+      window.recalcExamTotal = function () {
+        const s = Number(document.getElementById('exSabaq')?.value || 0);
+        const m = Number(document.getElementById('exManzil')?.value || 0);
+        const t = Number(document.getElementById('exTajweed')?.value || 0);
+        const out = document.getElementById('exObtained');
+        if (out) out.value = String(s + m + t);
+      };
+
+      window.saveExamForm = function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const studentId = fd.get('studentId');
+        if (!state.exams[ui.examYear]) state.exams[ui.examYear] = {};
+        if (!state.exams[ui.examYear][ui.examType]) state.exams[ui.examYear][ui.examType] = {};
+        state.exams[ui.examYear][ui.examType][studentId] = {
+          parasTested: String(fd.get('parasTested') || '').trim(),
+          sabaqMarks: Number(fd.get('sabaqMarks') || 0),
+          manzilMarks: Number(fd.get('manzilMarks') || 0),
+          tajweedMarks: Number(fd.get('tajweedMarks') || 0),
+          obtainedMarks: Number(fd.get('obtainedMarks') || 0),
+          totalMarks: Number(fd.get('totalMarks') || 100),
+          examiner: String(fd.get('examiner') || '').trim(),
+          date: String(fd.get('date') || getTodayStr()),
+          remarks: String(fd.get('remarks') || '').trim()
+        };
+        saveState();
+        closeModal();
+        render();
+        showToast(`${EXAM_TYPES[ui.examType].label} کا نتیجہ محفوظ ہو گیا`);
+      };
+
+      window.openStudentReportModal = function (studentId) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+
+        // Gather last 10 daily entries
+        const dates = Object.keys(state.dailyReports || {}).sort().reverse().slice(0, 10);
+        let p = 0, a = 0, l = 0, lines = 0;
+        const historyRows = dates.map(d => {
+          const r = getEffectiveRecord(d, s.id);
+          if (!r) return '';
+          if (r.status === 'present') { p++; lines += Number(r.sabaqLines || 0); }
+          if (r.status === 'absent') a++;
+          if (r.status === 'leave') l++;
+          return `
+            <tr class="border-b border-[var(--border)] last:border-b-0 text-xs">
+              <td class="py-1.5 px-1.5 num">${d}</td>
+              <td class="py-1.5 px-1.5">${getStatusBadge(r.status)}</td>
+              <td class="py-1.5 px-1.5 num">${r.status === 'present' ? r.sabaqLines || 0 : '—'}</td>
+              <td class="py-1.5 px-1.5">${r.status === 'present' ? `${r.sabqiPara || '—'} (${r.sabqiMistakes || 0}غ/${r.sabqiAtkein || 0}ا)` : '—'}</td>
+              <td class="py-1.5 px-1.5">${r.status === 'present' ? `${r.manzilParas || 0} سپارے (${r.manzilMistakes || 0}غ/${r.manzilAtkein || 0}ا)` : '—'}</td>
+            </tr>`;
+        }).join('');
+
+        const yearMap = state.exams?.[ui.examYear] || {};
+        const examCards = Object.values(EXAM_TYPES).map(t => {
+          const ex = yearMap[t.id]?.[s.id];
+          if (!ex) return `<div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)] text-xs"><div class="font-bold">${t.label}</div><div class="text-[var(--muted-foreground)] mt-1">درج نہیں</div></div>`;
+          const pct = Math.round((Number(ex.obtainedMarks) / Math.max(1, Number(ex.totalMarks))) * 100);
+          return `<div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)] text-xs"><div class="font-bold">${t.label}</div><div class="num text-base font-bold mt-0.5">${ex.obtainedMarks}/${ex.totalMarks} (${pct}%)</div><div>${getExamGrade(pct).label}</div></div>`;
+        }).join('');
+
+        openModal(`مکمل پیشرفت رپورٹ: ${s.name}`, `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)]">
+              <span>ولد: <strong class="text-[var(--foreground)]">${escapeHtml(s.fatherName)}</strong></span>
+              <span>رول نمبر: <span class="num font-bold text-[var(--foreground)]">${escapeHtml(s.rollNo)}</span></span>
+              <span>موجودہ سپارہ: <span class="num font-bold text-[var(--foreground)]">${s.currentPara}</span></span>
+              <span>واٹس ایپ: <span class="num font-bold text-[var(--foreground)]">${escapeHtml(s.phone)}</span></span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">${examCards}</div>
+
+            <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] text-xs">
+              گزشتہ درج شدہ دنوں کا خلاصہ: حاضر <span class="num font-bold text-[var(--success)]">${p}</span> • غیر حاضر <span class="num font-bold text-[var(--error)]">${a}</span> • رخصت <span class="num font-bold text-[var(--warning)]">${l}</span> • کل سبق لائنیں <span class="num font-bold">${lines}</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead>
+                  <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                    <th class="py-1.5 px-1.5">تاریخ</th>
+                    <th class="py-1.5 px-1.5">حاضری</th>
+                    <th class="py-1.5 px-1.5">سبق لائنیں</th>
+                    <th class="py-1.5 px-1.5">سبقی</th>
+                    <th class="py-1.5 px-1.5">منزل</th>
+                  </tr>
+                </thead>
+                <tbody>${historyRows || `<tr><td colspan="5" class="text-center py-4 text-xs text-[var(--muted-foreground)]">ابھی کوئی روزانہ ریکارڈ موجود نہیں۔</td></tr>`}</tbody>
+              </table>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-[var(--border)]">
+              <button type="button" onclick="printStudentProgress('${s.id}')" class="text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">پرنٹ کریں</button>
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">بند کریں</button>
+            </div>
+          </div>
+        `);
+      };
+
+      /* ================= ACTIONS ================= */
+      window.switchTab = function (tab) {
+        ui.tab = tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.dismissSampleNotice = function () {
+        state.sampleDataNoticeDismissed = true;
+        saveState();
+        render();
+      };
+
+      window.changeDailyDate = function (val) {
+        if (!val) return;
+        ui.dailyDate = val;
+        render();
+      };
+
+      window.shiftDailyDate = function (delta) {
+        const d = parseLocalDate(ui.dailyDate);
+        d.setDate(d.getDate() + delta);
+        ui.dailyDate = toDateStr(d);
+        render();
+      };
+
+      window.jumpToDaily = function (dateStr) {
+        ui.dailyDate = dateStr;
+        ui.tab = 'daily';
+        render();
+      };
+
+      window.quickMarkStatus = function (studentId, status) {
+        if (state.settings.autoSundayHoliday && isSunday(ui.dailyDate)) {
+          showToast('اتوار کی خودکار چھٹی لگی ہوئی ہے');
+          return;
+        }
+        const s = state.students.find(x => x.id === studentId);
+        if (!state.dailyReports[ui.dailyDate]) state.dailyReports[ui.dailyDate] = {};
+        const existing = state.dailyReports[ui.dailyDate][studentId] || {
+          sabaqPara: s?.currentPara || 1,
+          sabaqLines: status === 'present' ? 12 : 0,
+          sabaqSurah: '',
+          sabqiPara: Math.max(1, (s?.currentPara || 1) - 1),
+          sabqiSami: s?.teacher || '',
+          sabqiMistakes: 0,
+          sabqiAtkein: 0,
+          manzilParas: status === 'present' ? 1 : 0,
+          manzilRange: '',
+          manzilSami: s?.teacher || '',
+          manzilMistakes: 0,
+          manzilAtkein: 0,
+          quality: 'اچھا',
+          notes: ''
+        };
+        state.dailyReports[ui.dailyDate][studentId] = {
+          ...existing,
+          status,
+          notified: status === 'absent' ? Boolean(existing.notified && existing.status === 'absent') : false,
+          notifiedAt: status === 'absent' ? (existing.notifiedAt || '') : ''
+        };
+        saveState();
+        render();
+        if (status === 'absent') {
+          openParentAlertModal(studentId, ui.dailyDate);
+        } else {
+          showToast('حاضری محفوظ ہو گئی');
+        }
+      };
+
+      window.markAllPresent = function (dateStr) {
+        if (state.settings.autoSundayHoliday && isSunday(dateStr)) return;
+        if (!state.dailyReports[dateStr]) state.dailyReports[dateStr] = {};
+        state.students.forEach(s => {
+          if (!state.dailyReports[dateStr][s.id]) {
+            state.dailyReports[dateStr][s.id] = {
+              status: 'present',
+              sabaqPara: s.currentPara || 1,
+              sabaqLines: 0,
+              sabaqSurah: '',
+              sabqiPara: Math.max(1, (s.currentPara || 1) - 1),
+              sabqiSami: s.teacher || '',
+              sabqiMistakes: 0,
+              sabqiAtkein: 0,
+              manzilParas: 0,
+              manzilRange: '',
+              manzilSami: s.teacher || '',
+              manzilMistakes: 0,
+              manzilAtkein: 0,
+              quality: 'اچھا',
+              notes: '',
+              notified: false,
+              notifiedAt: ''
+            };
+          } else {
+            state.dailyReports[dateStr][s.id].status = 'present';
+          }
+        });
+        saveState();
+        render();
+        showToast('تمام طلبہ حاضر نشان زد ہو گئے');
+      };
+
+      window.markNotified = function (studentId, dateStr) {
+        if (state.dailyReports?.[dateStr]?.[studentId]) {
+          state.dailyReports[dateStr][studentId].notified = true;
+          state.dailyReports[dateStr][studentId].notifiedAt = getTodayStr();
+          saveState();
+          render();
+          showToast('اطلاع ارسال شدہ کے طور پر نشان زد ہو گئی');
+        }
+      };
+
+      window.toggleNotified = function (studentId, dateStr) {
+        const rec = state.dailyReports?.[dateStr]?.[studentId];
+        if (!rec) return;
+        rec.notified = !rec.notified;
+        rec.notifiedAt = rec.notified ? getTodayStr() : '';
+        saveState();
+        render();
+      };
+
+      window.copyAbsentMessage = function (studentId, dateStr) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        const msg = buildAbsentMessage(s, dateStr);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => {
+            showToast('اردو پیغام کاپی ہو گیا!');
+          }).catch(() => fallbackCopy(msg));
+        } else {
+          fallbackCopy(msg);
+        }
+      };
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('اردو پیغام کاپی ہو گیا!');
+      }
+
+      window.confirmDeleteStudent = function (studentId) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        openModal('حذف کرنے کی تصدیق', `
+          <div class="space-y-4">
+            <p class="text-sm">کیا آپ واقعی طالب علم <strong>${escapeHtml(s.name)}</strong> (ولد ${escapeHtml(s.fatherName)}) کا ریکارڈ حذف کرنا چاہتے ہیں؟</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">منسوخ</button>
+              <button type="button" onclick="deleteStudent('${s.id}')" class="text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--error)] text-white cursor-pointer">جی ہاں، حذف کریں</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.deleteStudent = function (studentId) {
+        state.students = state.students.filter(s => s.id !== studentId);
+        saveState();
+        closeModal();
+        render();
+        showToast('طالب علم حذف کر دیا گیا');
+      };
+
+      window.saveSettingsForm = function (e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.settings.madrasaName = String(fd.get('madrasaName') || 'ادارہ علوم اسلامی').trim();
+        state.settings.city = String(fd.get('city') || 'شیخوپورہ').trim();
+        state.settings.principal = String(fd.get('principal') || '').trim();
+        state.settings.phone = String(fd.get('phone') || '').trim();
+        state.settings.autoSundayHoliday = fd.get('autoSundayHoliday') === 'on';
+        state.settings.absentMessageTemplate = String(fd.get('absentMessageTemplate') || '').trim();
+        saveState();
+        render();
+        showToast('ترتیبات محفوظ ہو گئیں');
+      };
+
+      window.exportBackup = function () {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `idara-uloom-islami-backup-${getTodayStr()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('بیک اپ فائل ڈاؤنلوڈ ہو گئی');
+      };
+
+      window.importBackup = function (e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.students) || !parsed.settings) {
+              showToast('غلط بیک اپ فائل!');
+              return;
+            }
+            state = parsed;
+            saveState();
+            render();
+            showToast('بیک اپ کامیابی سے بحال ہو گیا!');
+          } catch (err) {
+            showToast('فائل پڑھنے میں خرابی آئی');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      };
+
+      window.confirmClearAllData = function () {
+        openModal('نمونہ ڈیٹا صاف کرنے کی تصدیق', `
+          <div class="space-y-4">
+            <p class="text-sm">اس سے تمام طلبہ، روزانہ رپورٹس، فیس اور امتحانات کا موجودہ ڈیٹا صاف ہو جائے گا تاکہ آپ اپنے حقیقی طلبہ شامل کر سکیں۔ بہتر ہے پہلے بیک اپ ڈاؤنلوڈ کر لیں۔</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">منسوخ</button>
+              <button type="button" onclick="clearAllData()" class="text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--error)] text-white cursor-pointer">ڈیٹا صاف کریں</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.clearAllData = function () {
+        state.students = [];
+        state.dailyReports = {};
+        state.fees = {};
+        state.exams = {};
+        state.sampleDataNoticeDismissed = true;
+        saveState();
+        closeModal();
+        render();
+        showToast('تمام ڈیٹا صاف ہو گیا — اب اپنے طلبہ شامل کریں');
+      };
+
+      window.confirmResetSeed = function () {
+        openModal('مثالی ڈیٹا دوبارہ لوڈ کریں؟', `
+          <div class="space-y-4">
+            <p class="text-sm">موجودہ ڈیٹا کی جگہ دوبارہ مثالی طلبہ اور ریکارڈ لوڈ ہو جائیں گے۔</p>
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="closeModal()" class="text-sm px-4 py-2 rounded-xl subtle-bg border border-[var(--border)] cursor-pointer">منسوخ</button>
+              <button type="button" onclick="resetSeed()" class="text-sm font-semibold px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">دوبارہ لوڈ کریں</button>
+            </div>
+          </div>
+        `);
+      };
+
+      window.resetSeed = function () {
+        state = createSeedData();
+        saveState();
+        closeModal();
+        render();
+        showToast('مثالی ڈیٹا لوڈ ہو گیا');
+      };
+
+      /* ================= PRINTING ================= */
+      function triggerPrint(html) {
+        const pc = document.getElementById('printContainer');
+        pc.innerHTML = html;
+        setTimeout(() => window.print(), 80);
+      }
+
+      window.printDailySheet = function (dateStr) {
+        const sunday = state.settings.autoSundayHoliday && isSunday(dateStr);
+        const rows = state.students.map(s => {
+          const r = getEffectiveRecord(dateStr, s.id);
+          return `
+            <tr>
+              <td style="border:1px solid #94a3b8;padding:6px;">${escapeHtml(s.rollNo)}</td>
+              <td style="border:1px solid #94a3b8;padding:6px;"><strong>${escapeHtml(s.name)}</strong><br><small>ولد ${escapeHtml(s.fatherName)}</small></td>
+              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? 'حاضر' : r?.status === 'absent' ? 'غیر حاضر' : r?.status === 'leave' ? 'رخصت' : r?.status === 'sunday' ? 'اتوار چھٹی' : '—'}</td>
+              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? `سپارہ ${r.sabaqPara} (${r.sabaqLines} لائنیں)` : '—'}</td>
+              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? `سپارہ ${r.sabqiPara} / ${escapeHtml(r.sabqiSami || '—')}<br><small>غلطیاں: ${r.sabqiMistakes}، اٹکنیں: ${r.sabqiAtkein}</small>` : '—'}</td>
+              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? `${r.manzilParas} سپارے / ${escapeHtml(r.manzilSami || '—')}<br><small>غلطیاں: ${r.manzilMistakes}، اٹکنیں: ${r.manzilAtkein}</small>` : '—'}</td>
+            </tr>`;
+        }).join('');
+
+        triggerPrint(`
+          <div style="text-align:center;margin-bottom:16px;">
+            <h1 style="margin:0;font-size:22px;">${escapeHtml(state.settings.madrasaName)}، ${escapeHtml(state.settings.city)}</h1>
+            <h2 style="margin:4px 0;font-size:15px;">روزانہ حفظ القرآن رپورٹ — ${escapeHtml(formatUrduDate(dateStr))} ${sunday ? '(اتوار چھٹی)' : ''}</h2>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #94a3b8;padding:6px;">رول</th>
+                <th style="border:1px solid #94a3b8;padding:6px;">طالب علم</th>
+                <th style="border:1px solid #94a3b8;padding:6px;">حاضری</th>
+                <th style="border:1px solid #94a3b8;padding:6px;">سبق</th>
+                <th style="border:1px solid #94a3b8;padding:6px;">سبقی</th>
+                <th style="border:1px solid #94a3b8;padding:6px;">منزل</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <div style="margin-top:32px;display:flex;justify-content:space-between;font-size:12px;">
+            <div>دستخط استاذ: __________________</div>
+            <div>دستخط مہتمم: __________________</div>
+          </div>
+        `);
+      };
+
+      window.printFeeReceipt = function (studentId, monthStr) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        const f = getFeeEntry(monthStr, s);
+        const rem = Math.max(0, Number(f.amountDue || 0) - Number(f.amountPaid || 0));
+        triggerPrint(`
+          <div style="max-width:560px;margin:0 auto;border:2px solid #0f172a;padding:20px;border-radius:10px;">
+            <div style="text-align:center;border-bottom:1px solid #94a3b8;padding-bottom:10px;margin-bottom:12px;">
+              <h1 style="margin:0;font-size:22px;">${escapeHtml(state.settings.madrasaName)}</h1>
+              <div style="font-size:13px;">${escapeHtml(state.settings.city)} • فون: ${escapeHtml(state.settings.phone || '—')}</div>
+              <h2 style="margin:8px 0 0;font-size:16px;">فیس وصولی کی رسید</h2>
+            </div>
+            <table style="width:100%;font-size:14px;line-height:2;">
+              <tr><td><strong>رسید نمبر:</strong> ${escapeHtml(f.receiptNo || '—')}</td><td style="text-align:left;"><strong>تاریخ:</strong> ${escapeHtml(f.paidDate || getTodayStr())}</td></tr>
+              <tr><td><strong>نام طالب علم:</strong> ${escapeHtml(s.name)}</td><td style="text-align:left;"><strong>رول نمبر:</strong> ${escapeHtml(s.rollNo)}</td></tr>
+              <tr><td><strong>ولدیت:</strong> ${escapeHtml(s.fatherName)}</td><td style="text-align:left;"><strong>مہینہ:</strong> ${escapeHtml(formatUrduMonth(monthStr))}</td></tr>
+            </table>
+            <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;">
+              <tr><th style="border:1px solid #94a3b8;padding:8px;">واجب الادا فیس</th><th style="border:1px solid #94a3b8;padding:8px;">وصول شدہ رقم</th><th style="border:1px solid #94a3b8;padding:8px;">بقایا</th></tr>
+              <tr style="text-align:center;"><td style="border:1px solid #94a3b8;padding:8px;">${f.amountDue} روپے</td><td style="border:1px solid #94a3b8;padding:8px;"><strong>${f.amountPaid} روپے</strong></td><td style="border:1px solid #94a3b8;padding:8px;">${rem} روپے</td></tr>
+            </table>
+            <div style="font-size:12px;margin-bottom:24px;">نوٹ: ${escapeHtml(f.note || 'جزاک اللہ خیراً')}</div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <div>دستخط وصول کنندہ: ________________</div>
+              <div>مہر مدرسہ</div>
+            </div>
+          </div>
+        `);
+      };
+
+      window.printResultCard = function (studentId, year, type) {
+        const s = state.students.find(x => x.id === studentId);
+        const ex = state.exams?.[year]?.[type]?.[studentId];
+        if (!s || !ex) return;
+        const pct = Math.round((Number(ex.obtainedMarks) / Math.max(1, Number(ex.totalMarks))) * 100);
+        const gr = getExamGrade(pct);
+        triggerPrint(`
+          <div style="max-width:600px;margin:0 auto;border:2px solid #0f172a;padding:22px;border-radius:10px;">
+            <div style="text-align:center;border-bottom:1px solid #94a3b8;padding-bottom:10px;margin-bottom:14px;">
+              <h1 style="margin:0;font-size:24px;">${escapeHtml(state.settings.madrasaName)}، ${escapeHtml(state.settings.city)}</h1>
+              <h2 style="margin:6px 0 0;font-size:17px;">رزلٹ کارڈ — ${EXAM_TYPES[type].label} (${year})</h2>
+            </div>
+            <table style="width:100%;font-size:14px;line-height:2;margin-bottom:12px;">
+              <tr><td><strong>نام طالب علم:</strong> ${escapeHtml(s.name)}</td><td><strong>رول نمبر:</strong> ${escapeHtml(s.rollNo)}</td></tr>
+              <tr><td><strong>ولدیت:</strong> ${escapeHtml(s.fatherName)}</td><td><strong>نصاب / سپارے:</strong> ${escapeHtml(ex.parasTested || '—')}</td></tr>
+              <tr><td><strong>ممتحن:</strong> ${escapeHtml(ex.examiner || '—')}</td><td><strong>تاریخ:</strong> ${escapeHtml(ex.date || '')}</td></tr>
+            </table>
+            <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:14px;">
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #94a3b8;padding:8px;">مضمون</th>
+                <th style="border:1px solid #94a3b8;padding:8px;">حاصل کردہ نمبر</th>
+              </tr>
+              <tr><td style="border:1px solid #94a3b8;padding:8px;">سبق و سبقی</td><td style="border:1px solid #94a3b8;padding:8px;text-align:center;">${ex.sabaqMarks ?? '—'}</td></tr>
+              <tr><td style="border:1px solid #94a3b8;padding:8px;">منزل</td><td style="border:1px solid #94a3b8;padding:8px;text-align:center;">${ex.manzilMarks ?? '—'}</td></tr>
+              <tr><td style="border:1px solid #94a3b8;padding:8px;">تجوید و تلفظ</td><td style="border:1px solid #94a3b8;padding:8px;text-align:center;">${ex.tajweedMarks ?? '—'}</td></tr>
+              <tr style="background:#f8fafc;">
+                <td style="border:1px solid #94a3b8;padding:8px;"><strong>مجموعی نمبر / کل نمبر</strong></td>
+                <td style="border:1px solid #94a3b8;padding:8px;text-align:center;"><strong>${ex.obtainedMarks} / ${ex.totalMarks} (${pct}%) — ${gr.label}</strong></td>
+              </tr>
+            </table>
+            <div style="font-size:13px;margin-bottom:28px;"><strong>تاثرات:</strong> ${escapeHtml(ex.remarks || '—')}</div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;">
+              <div>دستخط استاذ: _______________</div>
+              <div>دستخط مہتمم: _______________</div>
+              <div>دستخط والد: _______________</div>
+            </div>
+          </div>
+        `);
+      };
+
+      window.printMonthlyRegister = function () {
+        const [y, m] = ui.registerMonth.split('-').map(Number);
+        const days = new Date(y, m, 0).getDate();
+        let ths = '<th style="border:1px solid #94a3b8;padding:3px;">نام</th>';
+        for (let d = 1; d <= days; d++) {
+          const ds = `${ui.registerMonth}-${String(d).padStart(2, '0')}`;
+          const sun = state.settings.autoSundayHoliday && isSunday(ds);
+          ths += `<th style="border:1px solid #94a3b8;padding:2px;${sun ? 'background:#e0f2fe;' : ''}">${d}</th>`;
+        }
+        ths += '<th style="border:1px solid #94a3b8;padding:3px;">ح</th><th style="border:1px solid #94a3b8;padding:3px;">غ</th><th style="border:1px solid #94a3b8;padding:3px;">ر</th>';
+        const trs = state.students.map(s => {
+          let p = 0, a = 0, l = 0;
+          let tds = `<td style="border:1px solid #94a3b8;padding:3px;white-space:nowrap;">${escapeHtml(s.name)}</td>`;
+          for (let d = 1; d <= days; d++) {
+            const ds = `${ui.registerMonth}-${String(d).padStart(2, '0')}`;
+            const r = getEffectiveRecord(ds, s.id);
+            let ch = '';
+            if (r?.status === 'sunday') ch = 'چ';
+            else if (r?.status === 'present') { ch = 'ح'; p++; }
+            else if (r?.status === 'absent') { ch = 'غ'; a++; }
+            else if (r?.status === 'leave') { ch = 'ر'; l++; }
+            tds += `<td style="border:1px solid #94a3b8;padding:2px;text-align:center;${r?.status === 'sunday' ? 'background:#e0f2fe;' : ''}">${ch}</td>`;
+          }
+          tds += `<td style="border:1px solid #94a3b8;padding:2px;text-align:center;">${p}</td><td style="border:1px solid #94a3b8;padding:2px;text-align:center;">${a}</td><td style="border:1px solid #94a3b8;padding:2px;text-align:center;">${l}</td>`;
+          return `<tr>${tds}</tr>`;
+        }).join('');
+        triggerPrint(`
+          <div style="text-align:center;margin-bottom:10px;">
+            <h1 style="margin:0;font-size:20px;">${escapeHtml(state.settings.madrasaName)}، ${escapeHtml(state.settings.city)}</h1>
+            <h2 style="margin:4px 0;font-size:14px;">ماہانہ حاضری رجسٹر — ${escapeHtml(formatUrduMonth(ui.registerMonth))}</h2>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:10px;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table>
+          <div style="font-size:11px;margin-top:8px;">ح = حاضر • غ = غیر حاضر • ر = رخصت • چ = اتوار کی خودکار چھٹی</div>
+        `);
+      };
+
+      window.printStudentProgress = function (studentId) {
+        const s = state.students.find(x => x.id === studentId);
+        if (!s) return;
+        const dates = Object.keys(state.dailyReports || {}).sort().reverse().slice(0, 15);
+        const rows = dates.map(d => {
+          const r = getEffectiveRecord(d, s.id);
+          if (!r) return '';
+          return `<tr>
+            <td style="border:1px solid #94a3b8;padding:5px;">${d}</td>
+            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? 'حاضر' : r.status === 'absent' ? 'غیر حاضر' : r.status === 'leave' ? 'رخصت' : 'اتوار چھٹی'}</td>
+            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? r.sabaqLines : '—'}</td>
+            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? `${r.sabqiPara} (${r.sabqiMistakes}غ/${r.sabqiAtkein}ا)` : '—'}</td>
+            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? `${r.manzilParas} سپارے (${r.manzilMistakes}غ/${r.manzilAtkein}ا)` : '—'}</td>
+          </tr>`;
+        }).join('');
+        triggerPrint(`
+          <div style="text-align:center;margin-bottom:14px;">
+            <h1 style="margin:0;font-size:22px;">${escapeHtml(state.settings.madrasaName)}، ${escapeHtml(state.settings.city)}</h1>
+            <h2 style="margin:4px 0;font-size:15px;">طالب علم پیشرفت رپورٹ — ${escapeHtml(s.name)} ولد ${escapeHtml(s.fatherName)}</h2>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;">
+            <thead><tr style="background:#f1f5f9;"><th style="border:1px solid #94a3b8;padding:6px;">تاریخ</th><th style="border:1px solid #94a3b8;padding:6px;">حاضری</th><th style="border:1px solid #94a3b8;padding:6px;">سبق لائنیں</th><th style="border:1px solid #94a3b8;padding:6px;">سبقی</th><th style="border:1px solid #94a3b8;padding:6px;">منزل</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        `);
+      };
+
+      // Wire nav tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      refreshSamiDatalist();
+      render();
+    })();
+  </script>
+
+  <script>
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById('pwaInstallBtn');
+    const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installBtn && !isStandalone) installBtn.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      if (installBtn) installBtn.classList.add('hidden');
+    });
+
+    window.installPWA = async function () {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      if (installBtn) installBtn.classList.add('hidden');
+    };
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
