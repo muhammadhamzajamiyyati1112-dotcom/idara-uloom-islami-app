@@ -895,8 +895,8 @@
             if (!r) return;
             if (r.status === 'present') {
               present++;
-              totalLines += Number(r.sabaqLines || 0);
-              totalManzil += Number(r.manzilParas || 0);
+              if (!r.sabaqNotRecited) totalLines += Number(r.sabaqLines || 0);
+              if (!r.manzilNotRecited) totalManzil += Number(r.manzilParas || 0);
             } else if (r.status === 'absent') {
               absent++;
             } else if (r.status === 'leave') {
@@ -965,7 +965,7 @@
             state.students.forEach(s => {
               const r = getEffectiveRecord(ds, s.id);
               if (!r) return;
-              if (r.status === 'present') { p++; lines += Number(r.sabaqLines || 0); }
+              if (r.status === 'present') { p++; if (!r.sabaqNotRecited) lines += Number(r.sabaqLines || 0); }
               else if (r.status === 'absent') a++;
             });
           }
@@ -1000,8 +1000,8 @@
               <td class="py-2.5 px-2 text-xs sm:text-sm font-semibold">${escapeHtml(s.name)}<div class="text-xs font-normal text-[var(--muted-foreground)]">${escapeHtml(s.fatherName)}</div></td>
               <td class="py-2.5 px-2 text-xs"><span class="num">${s.currentPara}</span></td>
               <td class="py-2.5 px-2">${getStatusBadge(rec?.status)}</td>
-              <td class="py-2.5 px-2 text-xs">${rec?.status === 'present' ? `<span class="num font-semibold">${rec.sabaqLines || 0}</span> لائنیں` : '—'}</td>
-              <td class="py-2.5 px-2 text-xs">${rec?.status === 'present' ? `<span class="num font-semibold">${rec.manzilParas || 0}</span> سپارے` : '—'}</td>
+              <td class="py-2.5 px-2 text-xs">${rec?.status === 'present' ? (rec.sabaqNotRecited ? '<span class="text-[var(--error)] font-semibold">سبق نہیں سنایا</span>' : `<span class="num font-semibold">${rec.sabaqLines || 0}</span> لائنیں`) : '—'}</td>
+              <td class="py-2.5 px-2 text-xs">${rec?.status === 'present' ? (rec.manzilNotRecited ? '<span class="text-[var(--error)] font-semibold">منزل نہیں سنائی</span>' : `<span class="num font-semibold">${rec.manzilParas || 0}</span> سپارے`) : '—'}</td>
               <td class="py-2.5 px-2">${getFeeStatusBadge(fee.status)}</td>
               <td class="py-2.5 px-2 text-xs">${qExam ? `<span class="num font-semibold">${qExam.obtainedMarks}/${qExam.totalMarks}</span>` : '—'}</td>
               <td class="py-2.5 px-2">
@@ -1139,22 +1139,34 @@
                 <div class="text-xs text-[var(--primary)] font-medium">اتوار کی ہفتہ وار چھٹی خودکار طور پر درج ہے۔</div>
               ` : status === 'present' ? `
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                  <div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)]">
+                  <div class="rounded-xl p-2.5 border ${rec.sabaqNotRecited ? 'tint-error border-error-soft' : 'subtle-bg border-[var(--border)]'}">
                     <div class="font-bold text-[var(--foreground)] mb-1">سبق</div>
-                    <div>سپارہ: <span class="num font-semibold">${rec.sabaqPara || s.currentPara}</span></div>
-                    <div>سنائی گئی لائنیں: <span class="num font-bold text-[var(--success)]">${rec.sabaqLines || 0}</span></div>
-                    ${rec.sabaqSurah ? `<div>سورت/مقام: ${escapeHtml(rec.sabaqSurah)}</div>` : ''}
+                    ${rec.sabaqNotRecited ? `
+                      <div class="font-bold text-[var(--error)]">سبق نہیں سنایا</div>
+                    ` : `
+                      <div>سپارہ: <span class="num font-semibold">${rec.sabaqPara || s.currentPara}</span></div>
+                      <div>سنائی گئی لائنیں: <span class="num font-bold text-[var(--success)]">${rec.sabaqLines || 0}</span></div>
+                      ${rec.sabaqSurah ? `<div>سورت/مقام: ${escapeHtml(rec.sabaqSurah)}</div>` : ''}
+                    `}
                   </div>
-                  <div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)]">
+                  <div class="rounded-xl p-2.5 border ${rec.sabqiNotRecited ? 'tint-error border-error-soft' : 'subtle-bg border-[var(--border)]'}">
                     <div class="font-bold text-[var(--foreground)] mb-1">سبقی</div>
-                    <div>سپارہ: <span class="num font-semibold">${rec.sabqiPara || '—'}</span> • سامع: <strong>${escapeHtml(rec.sabqiSami || '—')}</strong></div>
-                    <div class="mt-0.5">غلطیاں: <span class="num font-bold text-[var(--error)]">${rec.sabqiMistakes || 0}</span> • اٹکنیں: <span class="num font-bold text-[var(--warning)]">${rec.sabqiAtkein || 0}</span></div>
+                    ${rec.sabqiNotRecited ? `
+                      <div class="font-bold text-[var(--error)]">سبقی نہیں سنائی</div>
+                    ` : `
+                      <div>سپارہ: <span class="num font-semibold">${rec.sabqiPara || '—'}</span> • سامع: <strong>${escapeHtml(rec.sabqiSami || '—')}</strong></div>
+                      <div class="mt-0.5">غلطیاں: <span class="num font-bold text-[var(--error)]">${rec.sabqiMistakes || 0}</span> • اٹکنیں: <span class="num font-bold text-[var(--warning)]">${rec.sabqiAtkein || 0}</span></div>
+                    `}
                   </div>
-                  <div class="rounded-xl p-2.5 subtle-bg border border-[var(--border)]">
+                  <div class="rounded-xl p-2.5 border ${rec.manzilNotRecited ? 'tint-error border-error-soft' : 'subtle-bg border-[var(--border)]'}">
                     <div class="font-bold text-[var(--foreground)] mb-1">منزل</div>
-                    <div>کل سپارے: <span class="num font-bold">${rec.manzilParas || 0}</span> ${rec.manzilRange ? `(${escapeHtml(rec.manzilRange)})` : ''}</div>
-                    <div>سامع: <strong>${escapeHtml(rec.manzilSami || '—')}</strong></div>
-                    <div class="mt-0.5">غلطیاں: <span class="num font-bold text-[var(--error)]">${rec.manzilMistakes || 0}</span> • اٹکنیں: <span class="num font-bold text-[var(--warning)]">${rec.manzilAtkein || 0}</span></div>
+                    ${rec.manzilNotRecited ? `
+                      <div class="font-bold text-[var(--error)]">منزل نہیں سنائی</div>
+                    ` : `
+                      <div>کل سپارے: <span class="num font-bold">${rec.manzilParas || 0}</span> ${rec.manzilRange ? `(${escapeHtml(rec.manzilRange)})` : ''}</div>
+                      <div>سامع: <strong>${escapeHtml(rec.manzilSami || '—')}</strong></div>
+                      <div class="mt-0.5">غلطیاں: <span class="num font-bold text-[var(--error)]">${rec.manzilMistakes || 0}</span> • اٹکنیں: <span class="num font-bold text-[var(--warning)]">${rec.manzilAtkein || 0}</span></div>
+                    `}
                   </div>
                 </div>
                 ${(rec.quality || rec.notes) ? `<div class="text-xs text-[var(--muted-foreground)]">کیفیت: <strong class="text-[var(--foreground)]">${escapeHtml(rec.quality || '—')}</strong> ${rec.notes ? `• نوٹ: ${escapeHtml(rec.notes)}` : ''}</div>` : ''}
@@ -1313,7 +1325,10 @@
               cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-primary text-xs font-bold" title="اتوار کی خودکار چھٹی">چ</td>`);
             } else if (st === 'present') {
               pCount++;
-              cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-success text-xs font-bold cursor-pointer" onclick="jumpToDaily('${ds}')" title="حاضر — ${rec.sabaqLines || 0} لائنیں">ح</td>`);
+              const tipParts = [rec.sabaqNotRecited ? 'سبق نہیں سنایا' : `سبق: ${rec.sabaqLines || 0} لائنیں`];
+              if (rec.sabqiNotRecited) tipParts.push('سبقی نہیں سنائی');
+              if (rec.manzilNotRecited) tipParts.push('منزل نہیں سنائی');
+              cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-success text-xs font-bold cursor-pointer" onclick="jumpToDaily('${ds}')" title="حاضر — ${tipParts.join('، ')}">ح</td>`);
             } else if (st === 'absent') {
               aCount++;
               cells.push(`<td class="py-1 px-0.5 text-center border border-[var(--border)] tint-error text-xs font-bold cursor-pointer" onclick="jumpToDaily('${ds}')" title="غیر حاضر">غ</td>`);
@@ -1716,13 +1731,16 @@
         if (!s) return;
         const r = state.dailyReports?.[ui.dailyDate]?.[s.id] || {
           status: 'present',
+          sabaqNotRecited: false,
           sabaqPara: s.currentPara || 1,
           sabaqLines: 12,
           sabaqSurah: '',
+          sabqiNotRecited: false,
           sabqiPara: Math.max(1, (s.currentPara || 1) - 1),
           sabqiSami: s.teacher || '',
           sabqiMistakes: 0,
           sabqiAtkein: 0,
+          manzilNotRecited: false,
           manzilParas: 1,
           manzilRange: '',
           manzilSami: s.teacher || '',
@@ -1767,8 +1785,14 @@
             <div id="dailyPresentFields" class="space-y-3 ${r.status === 'present' ? '' : 'hidden'}">
               <!-- Sabaq -->
               <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] space-y-2.5">
-                <h3 class="text-sm font-bold text-[var(--foreground)]">سبق (نیا سبق)</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">سبق (نیا سبق)</h3>
+                  <label class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer flex items-center gap-1.5 tint-error border-error-soft">
+                    <input type="checkbox" name="sabaqNotRecited" ${r.sabaqNotRecited ? 'checked' : ''} onchange="toggleReciteSection('sabaq', this.checked)" class="w-4 h-4 accent-[var(--primary)]" />
+                    <span>سبق نہیں سنایا</span>
+                  </label>
+                </div>
+                <div id="sabaqFields" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 ${r.sabaqNotRecited ? 'hidden' : ''}">
                   <div>
                     <label class="block text-xs text-[var(--muted-foreground)] mb-1">سپارہ نمبر (1–30)</label>
                     <input name="sabaqPara" type="number" min="1" max="30" value="${r.sabaqPara || s.currentPara}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
@@ -1782,12 +1806,19 @@
                     <input name="sabaqSurah" type="text" value="${escapeHtml(r.sabaqSurah || '')}" placeholder="مثلاً سورۃ البقرہ" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
                   </div>
                 </div>
+                <div id="sabaqNotMsg" class="text-xs font-semibold text-[var(--error)] ${r.sabaqNotRecited ? '' : 'hidden'}">آج سبق نہیں سنایا گیا۔</div>
               </div>
 
               <!-- Sabqi -->
               <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] space-y-2.5">
-                <h3 class="text-sm font-bold text-[var(--foreground)]">سبقی</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">سبقی</h3>
+                  <label class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer flex items-center gap-1.5 tint-error border-error-soft">
+                    <input type="checkbox" name="sabqiNotRecited" ${r.sabqiNotRecited ? 'checked' : ''} onchange="toggleReciteSection('sabqi', this.checked)" class="w-4 h-4 accent-[var(--primary)]" />
+                    <span>سبقی نہیں سنائی</span>
+                  </label>
+                </div>
+                <div id="sabqiFields" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 ${r.sabqiNotRecited ? 'hidden' : ''}">
                   <div>
                     <label class="block text-xs text-[var(--muted-foreground)] mb-1">سبقی کا سپارہ</label>
                     <input name="sabqiPara" type="number" min="1" max="30" value="${r.sabqiPara || Math.max(1, s.currentPara - 1)}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
@@ -1805,12 +1836,19 @@
                     <input name="sabqiAtkein" type="number" min="0" value="${r.sabqiAtkein ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
                   </div>
                 </div>
+                <div id="sabqiNotMsg" class="text-xs font-semibold text-[var(--error)] ${r.sabqiNotRecited ? '' : 'hidden'}">آج سبقی نہیں سنائی گئی۔</div>
               </div>
 
               <!-- Manzil -->
               <div class="rounded-xl p-3 subtle-bg border border-[var(--border)] space-y-2.5">
-                <h3 class="text-sm font-bold text-[var(--foreground)]">منزل (دہرائی)</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-[var(--foreground)]">منزل (دہرائی)</h3>
+                  <label class="text-xs font-semibold px-2.5 py-1 rounded-lg border cursor-pointer flex items-center gap-1.5 tint-error border-error-soft">
+                    <input type="checkbox" name="manzilNotRecited" ${r.manzilNotRecited ? 'checked' : ''} onchange="toggleReciteSection('manzil', this.checked)" class="w-4 h-4 accent-[var(--primary)]" />
+                    <span>منزل نہیں سنائی</span>
+                  </label>
+                </div>
+                <div id="manzilFields" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 ${r.manzilNotRecited ? 'hidden' : ''}">
                   <div>
                     <label class="block text-xs text-[var(--muted-foreground)] mb-1">منزل کے کتنے سپارے؟</label>
                     <input name="manzilParas" type="number" min="0" max="30" step="0.25" value="${r.manzilParas ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
@@ -1832,6 +1870,7 @@
                     <input name="manzilAtkein" type="number" min="0" value="${r.manzilAtkein ?? 0}" class="w-full text-sm px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)]" />
                   </div>
                 </div>
+                <div id="manzilNotMsg" class="text-xs font-semibold text-[var(--error)] ${r.manzilNotRecited ? '' : 'hidden'}">آج منزل نہیں سنائی گئی۔</div>
               </div>
             </div>
 
@@ -1853,6 +1892,13 @@
         if (el) el.classList.toggle('hidden', status !== 'present');
       };
 
+      window.toggleReciteSection = function (kind, notRecited) {
+        const fields = document.getElementById(`${kind}Fields`);
+        const msg = document.getElementById(`${kind}NotMsg`);
+        if (fields) fields.classList.toggle('hidden', Boolean(notRecited));
+        if (msg) msg.classList.toggle('hidden', !notRecited);
+      };
+
       window.saveDailyReportForm = function (e) {
         e.preventDefault();
         const fd = new FormData(e.target);
@@ -1860,21 +1906,28 @@
         const status = fd.get('status');
         const existing = state.dailyReports?.[ui.dailyDate]?.[studentId];
 
+        const sabaqNotRecited = status === 'present' && fd.get('sabaqNotRecited') === 'on';
+        const sabqiNotRecited = status === 'present' && fd.get('sabqiNotRecited') === 'on';
+        const manzilNotRecited = status === 'present' && fd.get('manzilNotRecited') === 'on';
+
         if (!state.dailyReports[ui.dailyDate]) state.dailyReports[ui.dailyDate] = {};
         state.dailyReports[ui.dailyDate][studentId] = {
           status,
-          sabaqPara: Number(fd.get('sabaqPara') || 0),
-          sabaqLines: Number(fd.get('sabaqLines') || 0),
-          sabaqSurah: String(fd.get('sabaqSurah') || '').trim(),
-          sabqiPara: Number(fd.get('sabqiPara') || 0),
-          sabqiSami: String(fd.get('sabqiSami') || '').trim(),
-          sabqiMistakes: Number(fd.get('sabqiMistakes') || 0),
-          sabqiAtkein: Number(fd.get('sabqiAtkein') || 0),
-          manzilParas: Number(fd.get('manzilParas') || 0),
-          manzilRange: String(fd.get('manzilRange') || '').trim(),
-          manzilSami: String(fd.get('manzilSami') || '').trim(),
-          manzilMistakes: Number(fd.get('manzilMistakes') || 0),
-          manzilAtkein: Number(fd.get('manzilAtkein') || 0),
+          sabaqNotRecited,
+          sabaqPara: sabaqNotRecited ? 0 : Number(fd.get('sabaqPara') || 0),
+          sabaqLines: sabaqNotRecited ? 0 : Number(fd.get('sabaqLines') || 0),
+          sabaqSurah: sabaqNotRecited ? '' : String(fd.get('sabaqSurah') || '').trim(),
+          sabqiNotRecited,
+          sabqiPara: sabqiNotRecited ? 0 : Number(fd.get('sabqiPara') || 0),
+          sabqiSami: sabqiNotRecited ? '' : String(fd.get('sabqiSami') || '').trim(),
+          sabqiMistakes: sabqiNotRecited ? 0 : Number(fd.get('sabqiMistakes') || 0),
+          sabqiAtkein: sabqiNotRecited ? 0 : Number(fd.get('sabqiAtkein') || 0),
+          manzilNotRecited,
+          manzilParas: manzilNotRecited ? 0 : Number(fd.get('manzilParas') || 0),
+          manzilRange: manzilNotRecited ? '' : String(fd.get('manzilRange') || '').trim(),
+          manzilSami: manzilNotRecited ? '' : String(fd.get('manzilSami') || '').trim(),
+          manzilMistakes: manzilNotRecited ? 0 : Number(fd.get('manzilMistakes') || 0),
+          manzilAtkein: manzilNotRecited ? 0 : Number(fd.get('manzilAtkein') || 0),
           quality: String(fd.get('quality') || 'اچھا'),
           notes: String(fd.get('notes') || '').trim(),
           notified: status === 'absent' ? Boolean(existing?.notified && existing?.status === 'absent') : false,
@@ -1883,7 +1936,7 @@
 
         // Keep student currentPara updated if higher sabaq para entered
         const st = state.students.find(x => x.id === studentId);
-        if (status === 'present' && st && Number(fd.get('sabaqPara')) > 0) {
+        if (status === 'present' && !sabaqNotRecited && st && Number(fd.get('sabaqPara')) > 0) {
           st.currentPara = Number(fd.get('sabaqPara'));
         }
 
@@ -2183,16 +2236,16 @@
         const historyRows = dates.map(d => {
           const r = getEffectiveRecord(d, s.id);
           if (!r) return '';
-          if (r.status === 'present') { p++; lines += Number(r.sabaqLines || 0); }
+          if (r.status === 'present') { p++; if (!r.sabaqNotRecited) lines += Number(r.sabaqLines || 0); }
           if (r.status === 'absent') a++;
           if (r.status === 'leave') l++;
           return `
             <tr class="border-b border-[var(--border)] last:border-b-0 text-xs">
               <td class="py-1.5 px-1.5 num">${d}</td>
               <td class="py-1.5 px-1.5">${getStatusBadge(r.status)}</td>
-              <td class="py-1.5 px-1.5 num">${r.status === 'present' ? r.sabaqLines || 0 : '—'}</td>
-              <td class="py-1.5 px-1.5">${r.status === 'present' ? `${r.sabqiPara || '—'} (${r.sabqiMistakes || 0}غ/${r.sabqiAtkein || 0}ا)` : '—'}</td>
-              <td class="py-1.5 px-1.5">${r.status === 'present' ? `${r.manzilParas || 0} سپارے (${r.manzilMistakes || 0}غ/${r.manzilAtkein || 0}ا)` : '—'}</td>
+              <td class="py-1.5 px-1.5">${r.status === 'present' ? (r.sabaqNotRecited ? '<span class="text-[var(--error)] font-semibold">سبق نہیں سنایا</span>' : `<span class="num">${r.sabaqLines || 0}</span>`) : '—'}</td>
+              <td class="py-1.5 px-1.5">${r.status === 'present' ? (r.sabqiNotRecited ? '<span class="text-[var(--error)] font-semibold">سبقی نہیں سنائی</span>' : `${r.sabqiPara || '—'} (${r.sabqiMistakes || 0}غ/${r.sabqiAtkein || 0}ا)`) : '—'}</td>
+              <td class="py-1.5 px-1.5">${r.status === 'present' ? (r.manzilNotRecited ? '<span class="text-[var(--error)] font-semibold">منزل نہیں سنائی</span>' : `${r.manzilParas || 0} سپارے (${r.manzilMistakes || 0}غ/${r.manzilAtkein || 0}ا)`) : '—'}</td>
             </tr>`;
         }).join('');
 
@@ -2517,9 +2570,9 @@
               <td style="border:1px solid #94a3b8;padding:6px;">${escapeHtml(s.rollNo)}</td>
               <td style="border:1px solid #94a3b8;padding:6px;"><strong>${escapeHtml(s.name)}</strong><br><small>ولد ${escapeHtml(s.fatherName)}</small></td>
               <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? 'حاضر' : r?.status === 'absent' ? 'غیر حاضر' : r?.status === 'leave' ? 'رخصت' : r?.status === 'sunday' ? 'اتوار چھٹی' : '—'}</td>
-              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? `سپارہ ${r.sabaqPara} (${r.sabaqLines} لائنیں)` : '—'}</td>
-              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? `سپارہ ${r.sabqiPara} / ${escapeHtml(r.sabqiSami || '—')}<br><small>غلطیاں: ${r.sabqiMistakes}، اٹکنیں: ${r.sabqiAtkein}</small>` : '—'}</td>
-              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? `${r.manzilParas} سپارے / ${escapeHtml(r.manzilSami || '—')}<br><small>غلطیاں: ${r.manzilMistakes}، اٹکنیں: ${r.manzilAtkein}</small>` : '—'}</td>
+              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? (r.sabaqNotRecited ? '<strong style="color:#b91c1c;">سبق نہیں سنایا</strong>' : `سپارہ ${r.sabaqPara} (${r.sabaqLines} لائنیں)`) : '—'}</td>
+              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? (r.sabqiNotRecited ? '<strong style="color:#b91c1c;">سبقی نہیں سنائی</strong>' : `سپارہ ${r.sabqiPara} / ${escapeHtml(r.sabqiSami || '—')}<br><small>غلطیاں: ${r.sabqiMistakes}، اٹکنیں: ${r.sabqiAtkein}</small>`) : '—'}</td>
+              <td style="border:1px solid #94a3b8;padding:6px;">${r?.status === 'present' ? (r.manzilNotRecited ? '<strong style="color:#b91c1c;">منزل نہیں سنائی</strong>' : `${r.manzilParas} سپارے / ${escapeHtml(r.manzilSami || '—')}<br><small>غلطیاں: ${r.manzilMistakes}، اٹکنیں: ${r.manzilAtkein}</small>`) : '—'}</td>
             </tr>`;
         }).join('');
 
@@ -2664,9 +2717,9 @@
           return `<tr>
             <td style="border:1px solid #94a3b8;padding:5px;">${d}</td>
             <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? 'حاضر' : r.status === 'absent' ? 'غیر حاضر' : r.status === 'leave' ? 'رخصت' : 'اتوار چھٹی'}</td>
-            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? r.sabaqLines : '—'}</td>
-            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? `${r.sabqiPara} (${r.sabqiMistakes}غ/${r.sabqiAtkein}ا)` : '—'}</td>
-            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? `${r.manzilParas} سپارے (${r.manzilMistakes}غ/${r.manzilAtkein}ا)` : '—'}</td>
+            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? (r.sabaqNotRecited ? '<strong style="color:#b91c1c;">سبق نہیں سنایا</strong>' : r.sabaqLines) : '—'}</td>
+            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? (r.sabqiNotRecited ? '<strong style="color:#b91c1c;">سبقی نہیں سنائی</strong>' : `${r.sabqiPara} (${r.sabqiMistakes}غ/${r.sabqiAtkein}ا)`) : '—'}</td>
+            <td style="border:1px solid #94a3b8;padding:5px;">${r.status === 'present' ? (r.manzilNotRecited ? '<strong style="color:#b91c1c;">منزل نہیں سنائی</strong>' : `${r.manzilParas} سپارے (${r.manzilMistakes}غ/${r.manzilAtkein}ا)`) : '—'}</td>
           </tr>`;
         }).join('');
         triggerPrint(`

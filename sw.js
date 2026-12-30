@@ -1,4 +1,4 @@
-const CACHE_NAME = 'idara-uloom-islami-v1';
+const CACHE_NAME = 'idara-uloom-islami-v2';
 const ASSETS = [
   './',
   './index.html',
